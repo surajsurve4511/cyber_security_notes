@@ -1,0 +1,751 @@
+
+<style>
+:root {
+  --color-background-primary:#0f1117;
+  --color-background-secondary:#171b24;
+  --color-border-secondary:#323847;
+  --color-border-tertiary:#252b38;
+  --color-text-primary:#e8edf5;
+  --color-text-secondary:#aab4c3;
+  --color-text-tertiary:#7d8796;
+  --border-radius-md:6px;
+  --border-radius-lg:8px;
+  --font-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--color-background-primary)}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary)}
+.book{width:calc(100% - 3rem);max-width:none;margin:0 auto;padding:1.5rem 0 3rem}
+.toc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin:1rem 0 2rem}
+.toc h2{font-size:15px;font-weight:500;color:var(--color-text-secondary);margin-bottom:0.75rem;letter-spacing:0.04em}
+.toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 1rem}
+.toc-item{font-size:13px;color:var(--color-text-secondary);padding:3px 0;cursor:pointer;border-radius:4px}
+.toc-item:hover{color:var(--color-text-primary)}
+.toc-item span{color:var(--color-text-tertiary);margin-right:6px;font-size:11px}
+.chapter{margin-bottom:3.25rem;scroll-margin-top:4rem}
+.chapter-header{border-left:3px solid #534AB7;padding:0.5rem 0 0.5rem 1rem;margin-bottom:1.5rem}
+.chapter-num{font-size:11px;font-weight:500;color:#534AB7;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px}
+.chapter-title{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.chapter-sub{font-size:14px;color:var(--color-text-secondary);margin-top:2px}
+h3{font-size:16px;font-weight:500;color:var(--color-text-primary);margin:1.75rem 0 0.6rem}
+h4{font-size:14px;font-weight:500;color:var(--color-text-secondary);margin:1.25rem 0 0.4rem;text-transform:uppercase;letter-spacing:0.05em}
+p{font-size:16px;line-height:1.78;color:var(--color-text-primary);margin-bottom:0.85rem}
+.analogy{background:#EEEDFE;border-left:3px solid #534AB7;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:0.85rem 1rem;margin:1rem 0;font-size:14px;color:#3C3489}
+.analogy strong{font-weight:500;display:block;margin-bottom:2px;font-size:13px;color:#26215C;text-transform:uppercase;letter-spacing:0.04em}
+.keyterm{background:#E1F5EE;border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:0.85rem 1rem;margin:0.75rem 0;font-size:14px;color:#085041}
+.keyterm strong{font-weight:500;color:#04342C}
+.warning-box{background:#FAEEDA;border-left:3px solid #BA7517;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:0.85rem 1rem;margin:0.75rem 0;font-size:14px;color:#633806}
+.warning-box strong{font-weight:500;color:#412402}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:1.25rem 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:1.25rem 0}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.card h5{font-size:13px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)}
+.card p{font-size:13px;line-height:1.6;color:var(--color-text-secondary);margin:0}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-teal{background:#E1F5EE;color:#0F6E56}
+.badge-coral{background:#FAECE7;color:#993C1D}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+.badge-blue{background:#E6F1FB;color:#185FA5}
+.badge-red{background:#FCEBEB;color:#A32D2D}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:2rem 0}
+.arch-diagram{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin:1rem 0;text-align:center}
+.arch-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.arch-box{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 14px;font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.arch-box.purple{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}
+.arch-box.teal{background:#E1F5EE;border-color:#5DCAA5;color:#0F6E56}
+.arch-box.coral{background:#FAECE7;border-color:#F0997B;color:#993C1D}
+.arch-box.amber{background:#FAEEDA;border-color:#EF9F27;color:#854F0B}
+.arch-box.blue{background:#E6F1FB;border-color:#85B7EB;color:#185FA5}
+.arch-box.red{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.arrow{font-size:18px;color:var(--color-text-tertiary)}
+.quiz-section{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin:2rem 0}
+.quiz-section h3{margin:0 0 0.75rem;font-size:15px}
+.q-item{margin:0.75rem 0;padding:0.75rem;background:var(--color-background-primary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.q-item .q{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.q-item .a{font-size:13px;color:var(--color-text-secondary);margin-top:6px;display:none;line-height:1.6;border-top:0.5px solid var(--color-border-tertiary);padding-top:6px}
+.q-item.open .a{display:block}
+.q-hint{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.progress-bar{height:3px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:1rem;overflow:hidden}
+.progress-fill{height:100%;background:#534AB7;border-radius:2px;transition:width 0.3s}
+.section-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:0.08em;text-transform:uppercase;margin:2rem 0 0.5rem}
+.list-clean li{font-size:16px;line-height:1.75;color:var(--color-text-primary);margin-left:1.2rem;margin-bottom:5px}
+.comparison-table{width:100%;border-collapse:collapse;font-size:14px;margin:1rem 0}
+.comparison-table th{background:var(--color-background-secondary);padding:8px 12px;text-align:left;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:0.04em}
+.comparison-table td{padding:8px 12px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);line-height:1.5}
+.comparison-table tr:last-child td{border-bottom:none}
+.top-nav{position:sticky;top:0;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:8px 0;margin-bottom:1.5rem;z-index:10;display:flex;gap:6px;overflow-x:auto}
+.nav-btn{font-size:12px;font-weight:500;padding:5px 10px;border-radius:4px;border:0.5px solid var(--color-border-tertiary);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;flex-shrink:0}
+.nav-btn:hover,.nav-btn.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+@media (min-width:1000px){
+  .toc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .book{width:calc(100% - 2rem);padding-top:1rem}
+  .grid2,.grid3,.toc-grid{grid-template-columns:1fr}
+  .top-nav{margin-left:-1rem;margin-right:-1rem;padding-left:1rem;padding-right:1rem}
+}
+</style>
+
+<div class="book">
+<h2 class="sr-only">Unit V Study Guide: Firewall and Intrusion Detection Systems</h2>
+
+<div style="padding:1.5rem 0 0.5rem">
+  <div style="font-size:12px;color:var(--color-text-tertiary);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px">Unit V · Network Security</div>
+  <div style="font-size:28px;font-weight:500;color:var(--color-text-primary);line-height:1.2;margin-bottom:6px">Firewall &amp; Intrusion Detection</div>
+  <div style="font-size:15px;color:var(--color-text-secondary)">A complete beginner-friendly study guide — from zero to exam-ready</div>
+</div>
+
+<div class="top-nav">
+  <button class="nav-btn" onclick="scrollTo('ch1')">1. Intro</button>
+  <button class="nav-btn" onclick="scrollTo('ch2')">2. Firewall</button>
+  <button class="nav-btn" onclick="scrollTo('ch3')">3. Architecture</button>
+  <button class="nav-btn" onclick="scrollTo('ch4')">4. Access Control</button>
+  <button class="nav-btn" onclick="scrollTo('ch5')">5. Intrusion &amp; IDS</button>
+  <button class="nav-btn" onclick="scrollTo('ch6')">6. Passwords</button>
+  <button class="nav-btn" onclick="scrollTo('ch7')">7. Quick Revision</button>
+</div>
+
+<div class="toc">
+  <h2>📚 Table of Contents</h2>
+  <div class="toc-grid">
+    <div class="toc-item" onclick="scrollTo('ch1')"><span>01</span>What is a Computer Intrusion?</div>
+    <div class="toc-item" onclick="scrollTo('ch2')"><span>02</span>Firewall — Intro, Types, Benefits</div>
+    <div class="toc-item" onclick="scrollTo('ch3')"><span>03</span>Firewall Architecture</div>
+    <div class="toc-item" onclick="scrollTo('ch4')"><span>04</span>Trusted Systems &amp; Access Control</div>
+    <div class="toc-item" onclick="scrollTo('ch5')"><span>05</span>IDS — Types, Methods, Need</div>
+    <div class="toc-item" onclick="scrollTo('ch6')"><span>06</span>Password Management</div>
+    <div class="toc-item" onclick="scrollTo('ch7')"><span>07</span>Quick Revision &amp; Q&amp;A</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ CHAPTER 1 -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-num">Chapter 01</div>
+    <div class="chapter-title">Computer Intrusions</div>
+    <div class="chapter-sub">What they are, why they happen, and how they work</div>
+  </div>
+
+  <h3>What is a Computer Intrusion?</h3>
+  <p>A computer intrusion is any unauthorized access, use, or attack on a computer system or network. Think of it as someone breaking into your house — except the "house" is your computer or company network, and the "burglar" is a hacker or malicious software.</p>
+
+  <div class="analogy">
+    <strong>🏠 Real-world analogy</strong>
+    Your computer network is like a company building. Employees have ID cards (passwords) to enter. An intrusion is when a thief sneaks in using a fake ID, a stolen key, or by breaking a window — and then steals files, installs malware, or disrupts operations.
+  </div>
+
+  <h3>Types of Computer Intrusions</h3>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge badge-coral">External</span>
+      <h5>Outside Attacks</h5>
+      <p>Hackers from the internet who have no prior access. They exploit vulnerabilities, use phishing, or brute-force passwords.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-amber">Internal</span>
+      <h5>Insider Threats</h5>
+      <p>Employees, contractors, or ex-staff who misuse their authorized access. Often harder to detect than external attacks.</p>
+    </div>
+  </div>
+
+  <h3>Common Attack Methods</h3>
+  <div class="grid3">
+    <div class="card">
+      <h5>🎣 Phishing</h5>
+      <p>Fake emails/websites tricking users to give passwords.</p>
+    </div>
+    <div class="card">
+      <h5>🦠 Malware</h5>
+      <p>Viruses, worms, ransomware that infect and damage systems.</p>
+    </div>
+    <div class="card">
+      <h5>💣 DoS Attack</h5>
+      <p>Flooding a server with requests until it crashes (Denial of Service).</p>
+    </div>
+    <div class="card">
+      <h5>🔍 Port Scanning</h5>
+      <p>Probing open ports to find weak entry points.</p>
+    </div>
+    <div class="card">
+      <h5>🕵️ Eavesdropping</h5>
+      <p>Intercepting data packets traveling across a network.</p>
+    </div>
+    <div class="card">
+      <h5>🔑 Brute Force</h5>
+      <p>Trying every possible password combination until one works.</p>
+    </div>
+  </div>
+
+  <h3>Why Intrusions Happen — Motivations</h3>
+  <ul class="list-clean">
+    <li><b>Financial gain</b> — stealing credit card info, demanding ransomware payment</li>
+    <li><b>Espionage</b> — stealing trade secrets or government data</li>
+    <li><b>Hacktivism</b> — political or social protest through hacking</li>
+    <li><b>Curiosity or challenge</b> — script kiddies just trying to prove they can</li>
+    <li><b>Revenge</b> — disgruntled ex-employees sabotaging systems</li>
+  </ul>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════ CHAPTER 2 -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-num">Chapter 02</div>
+    <div class="chapter-title">Firewall</div>
+    <div class="chapter-sub">Introduction · Characteristics · Types · Benefits · Limitations</div>
+  </div>
+
+  <h3>What is a Firewall?</h3>
+  <p>A firewall is a security system — either hardware, software, or both — that monitors and controls network traffic based on a set of security rules. It sits between a trusted internal network (your company) and an untrusted external network (the internet).</p>
+
+  <div class="analogy">
+    <strong>🛡️ Real-world analogy</strong>
+    A firewall is like a security guard at the entrance of a building. Every person (data packet) trying to enter must show their ID (meet the rules). The guard lets in authorized visitors and blocks suspicious ones. Some guards only check who's entering; smarter guards also watch who's leaving and what they're carrying.
+  </div>
+
+  <div class="arch-diagram">
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em">Basic Firewall Concept</div>
+    <div class="arch-row">
+      <div class="arch-box coral">🌐 Internet (Untrusted)</div>
+      <div class="arrow">→</div>
+      <div class="arch-box purple">🔥 Firewall</div>
+      <div class="arrow">→</div>
+      <div class="arch-box teal">🏢 Internal Network (Trusted)</div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:8px">All traffic passes through the firewall — it decides what gets in and what gets blocked</div>
+  </div>
+
+  <h3>Characteristics of a Firewall</h3>
+  <p>A good firewall must have these key characteristics:</p>
+  <ul class="list-clean">
+    <li><b>All traffic must pass through it</b> — no bypass routes allowed</li>
+    <li><b>Only authorized traffic passes</b> — defined by a security policy</li>
+    <li><b>Tamper-proof</b> — the firewall itself must be secure</li>
+    <li><b>Transparent to users</b> — legitimate users shouldn't notice it slowing them down</li>
+    <li><b>Logging &amp; monitoring</b> — keeps records of all traffic attempts</li>
+  </ul>
+
+  <h3>Types of Firewalls</h3>
+  <p>There are 4 main types. Think of them as increasingly smarter security guards:</p>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-blue">Type 1 — Simplest</span>
+    <h5>Packet Filtering Firewall</h5>
+    <p>Inspects each data packet's header (source IP, destination IP, port number, protocol). Allows or blocks based on a simple rule table. Does NOT examine the content of the packet. Fast but limited.</p>
+    <div class="analogy" style="margin-top:8px">Like a guard who only checks <i>where you're coming from</i> and <i>where you're going</i> — doesn't check what's in your bag.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-purple">Type 2</span>
+    <h5>Stateful Inspection Firewall (Dynamic Packet Filtering)</h5>
+    <p>Tracks the state of active connections. Knows if a packet is part of an ongoing session or a new suspicious request. Much smarter than simple packet filtering. Most common today.</p>
+    <div class="analogy" style="margin-top:8px">Like a guard who remembers: "This person already checked in earlier — they're allowed to come and go." Understands context.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-teal">Type 3</span>
+    <h5>Application-Level Gateway (Proxy Firewall)</h5>
+    <p>Acts as an intermediary (proxy) for specific applications like HTTP, FTP, DNS. The internal user connects to the proxy, proxy connects to the internet. Full content inspection possible. Slower but very secure.</p>
+    <div class="analogy" style="margin-top:8px">Like a middleman — you never talk to the outside directly. The guard receives your letter, reads it, then decides whether to forward it.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-amber">Type 4</span>
+    <h5>Circuit-Level Gateway</h5>
+    <p>Works at the session layer. Validates TCP handshakes (the connection setup). Once a connection is approved, data flows freely without further inspection. Used when speed matters more than deep inspection.</p>
+    <div class="analogy" style="margin-top:8px">Like a guard who thoroughly checks you once at the gate — but after entry, you can move freely inside without being stopped again.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-coral">Type 5 — Most Advanced</span>
+    <h5>Next-Generation Firewall (NGFW)</h5>
+    <p>Combines all the above + deep packet inspection (DPI), intrusion prevention, application awareness, and SSL/TLS inspection. Can identify which app the traffic belongs to (not just port numbers).</p>
+  </div>
+
+  <h3>Benefits of Firewalls</h3>
+  <div class="grid2">
+    <div class="card"><span class="badge badge-teal">✓ Benefit</span><h5>Access Control</h5><p>Blocks unauthorized users from entering the network.</p></div>
+    <div class="card"><span class="badge badge-teal">✓ Benefit</span><h5>Protection from Hackers</h5><p>Prevents direct external attacks, port scans, and intrusions.</p></div>
+    <div class="card"><span class="badge badge-teal">✓ Benefit</span><h5>Privacy</h5><p>Hides internal network structure from outsiders (via NAT).</p></div>
+    <div class="card"><span class="badge badge-teal">✓ Benefit</span><h5>Logging &amp; Auditing</h5><p>Keeps logs of all traffic — useful for forensics and compliance.</p></div>
+    <div class="card"><span class="badge badge-teal">✓ Benefit</span><h5>Content Filtering</h5><p>Can block malicious websites, spam, or inappropriate content.</p></div>
+    <div class="card"><span class="badge badge-teal">✓ Benefit</span><h5>VPN Support</h5><p>Many firewalls support secure tunnels (VPN) for remote workers.</p></div>
+  </div>
+
+  <h3>Limitations of Firewalls</h3>
+  <div class="warning-box">
+    <strong>⚠️ Remember — Firewalls are NOT a complete solution</strong>
+    They are one layer of defense, not a silver bullet.
+  </div>
+  <div class="grid2">
+    <div class="card"><span class="badge badge-red">✗ Limitation</span><h5>Cannot Stop Insider Threats</h5><p>If an authorized user is malicious, the firewall won't help.</p></div>
+    <div class="card"><span class="badge badge-red">✗ Limitation</span><h5>Cannot Stop Malware in Allowed Traffic</h5><p>If malware is hidden in email attachments from allowed sources, it passes through.</p></div>
+    <div class="card"><span class="badge badge-red">✗ Limitation</span><h5>Cannot Bypass Itself</h5><p>If someone uses a modem or USB to bypass the network, the firewall is useless.</p></div>
+    <div class="card"><span class="badge badge-red">✗ Limitation</span><h5>Cannot Prevent Social Engineering</h5><p>Phishing or tricking employees to share passwords — firewall can't stop that.</p></div>
+    <div class="card"><span class="badge badge-red">✗ Limitation</span><h5>Performance Overhead</h5><p>Deep inspection can slow down network traffic significantly.</p></div>
+    <div class="card"><span class="badge badge-red">✗ Limitation</span><h5>Complex Configuration</h5><p>Wrong rules = false sense of security. Misconfigured firewalls are dangerous.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════ CHAPTER 3 -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-num">Chapter 03</div>
+    <div class="chapter-title">Firewall Architecture</div>
+    <div class="chapter-sub">How firewalls are deployed in a real network</div>
+  </div>
+
+  <p>Firewall architecture refers to how the firewall(s) are positioned and structured within the network. Different situations require different designs.</p>
+
+  <h3>Architecture 1: Screened Host Architecture</h3>
+  <p>A packet-filtering router sits between the internet and the internal network. A bastion host (a hardened, exposed computer) is the only machine that external users can reach. All external traffic must go through the bastion host first.</p>
+
+  <div class="arch-diagram">
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em">Screened Host Architecture</div>
+    <div class="arch-row">
+      <div class="arch-box coral">Internet</div>
+      <div class="arrow">→</div>
+      <div class="arch-box amber">Screening Router (Packet Filter)</div>
+      <div class="arrow">→</div>
+      <div class="arch-box purple">Bastion Host</div>
+      <div class="arrow">→</div>
+      <div class="arch-box teal">Internal Network</div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:8px">Bastion host = the "hardened" front-line server. Only it faces the public internet.</div>
+  </div>
+
+  <div class="keyterm">
+    <strong>🔑 Key Term: Bastion Host</strong> A specially hardened server designed to withstand attacks. Unnecessary services are disabled, security patches are kept up-to-date. It's the most exposed machine in the network — also called the "sacrificial lamb."
+  </div>
+
+  <h3>Architecture 2: Screened Subnet (DMZ Architecture)</h3>
+  <p>This is the most common and recommended architecture. It creates a De-Militarized Zone (DMZ) — a neutral zone between the internet and the internal network. Public servers (web servers, email servers) live in the DMZ. The internal network remains completely hidden.</p>
+
+  <div class="arch-diagram">
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em">DMZ / Screened Subnet Architecture</div>
+    <div class="arch-row">
+      <div class="arch-box coral">Internet</div>
+      <div class="arrow">→</div>
+      <div class="arch-box amber">Outer Firewall</div>
+      <div class="arrow">→</div>
+      <div class="arch-box blue" style="padding:12px 14px">DMZ<br><span style="font-size:11px;opacity:0.8">Web/Email Servers</span></div>
+      <div class="arrow">→</div>
+      <div class="arch-box purple">Inner Firewall</div>
+      <div class="arrow">→</div>
+      <div class="arch-box teal">Internal Network</div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:8px">Two firewalls = two layers of protection. Even if the DMZ is breached, the inner network is still protected.</div>
+  </div>
+
+  <div class="analogy">
+    <strong>🏰 Real-world analogy</strong>
+    Like a medieval castle with a moat. First you cross the drawbridge (outer firewall), then you're in the courtyard (DMZ), then you have to pass the castle gate (inner firewall) to reach the royal chambers (internal network). Two walls = twice the protection.
+  </div>
+
+  <h3>Architecture 3: Dual-Homed Host</h3>
+  <p>A single computer has two network interfaces — one connected to the internet, one to the internal network. Traffic only passes through this computer. No direct routing between the two networks is possible. Simple but can become a bottleneck.</p>
+
+  <div class="arch-diagram">
+    <div class="arch-row">
+      <div class="arch-box coral">Internet<br><span style="font-size:11px">Interface 1</span></div>
+      <div class="arrow">↔</div>
+      <div class="arch-box purple">Dual-Homed Host<br><span style="font-size:11px">(2 NICs, no routing)</span></div>
+      <div class="arrow">↔</div>
+      <div class="arch-box teal">Internal Network<br><span style="font-size:11px">Interface 2</span></div>
+    </div>
+  </div>
+
+  <h3>Comparison of Architectures</h3>
+  <table class="comparison-table">
+    <tr><th>Architecture</th><th>Complexity</th><th>Security Level</th><th>Use Case</th></tr>
+    <tr><td>Dual-Homed Host</td><td>Low</td><td>Basic</td><td>Small offices</td></tr>
+    <tr><td>Screened Host</td><td>Medium</td><td>Moderate</td><td>Small-medium orgs</td></tr>
+    <tr><td>Screened Subnet (DMZ)</td><td>High</td><td>Strong</td><td>Enterprises, banks</td></tr>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════ CHAPTER 4 -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-num">Chapter 04</div>
+    <div class="chapter-title">Trusted Systems &amp; Access Control</div>
+    <div class="chapter-sub">Who is allowed in — and how systems enforce those rules</div>
+  </div>
+
+  <h3>Trusted Systems</h3>
+  <p>A trusted system is one that has been evaluated and certified to meet specific security requirements. It enforces security policies reliably enough that the system itself can be trusted to make access decisions — even in adversarial conditions.</p>
+
+  <div class="keyterm">
+    <strong>🔑 Trusted Computing Base (TCB)</strong>
+    The TCB is the combination of hardware, software, and firmware that enforces the security policy of a computer system. It's the core "trusted" part. If the TCB is compromised, the whole system is compromised.
+  </div>
+
+  <p>The concept comes from the US government's <b>Orange Book</b> (Trusted Computer System Evaluation Criteria — TCSEC). It defines security levels from D (lowest/no security) to A1 (highest/formally verified).</p>
+
+  <table class="comparison-table">
+    <tr><th>Level</th><th>Name</th><th>Meaning</th></tr>
+    <tr><td><span class="badge badge-red">D</span></td><td>Minimal Protection</td><td>Failed evaluation or no protection at all</td></tr>
+    <tr><td><span class="badge badge-amber">C1</span></td><td>Discretionary Security</td><td>Basic login and file permissions</td></tr>
+    <tr><td><span class="badge badge-amber">C2</span></td><td>Controlled Access</td><td>Audit logs, stricter user controls (most commercial systems)</td></tr>
+    <tr><td><span class="badge badge-blue">B1</span></td><td>Labeled Security</td><td>Data labeled with sensitivity levels (e.g., Secret, Confidential)</td></tr>
+    <tr><td><span class="badge badge-purple">B2</span></td><td>Structured Protection</td><td>Covert channel analysis, formal models</td></tr>
+    <tr><td><span class="badge badge-purple">B3</span></td><td>Security Domains</td><td>Strict reference monitor, tamper-resistant</td></tr>
+    <tr><td><span class="badge badge-teal">A1</span></td><td>Verified Design</td><td>Mathematically proven security — used in military</td></tr>
+  </table>
+
+  <h3>Access Control</h3>
+  <p>Access control is the process of granting or denying specific requests to access resources. It answers: <i>Who can access what, and how?</i></p>
+
+  <h4>The Three A's of Access Control</h4>
+  <div class="grid3">
+    <div class="card">
+      <span class="badge badge-blue">Step 1</span>
+      <h5>Authentication</h5>
+      <p><i>Who are you?</i> — Verifying identity via password, biometric, token, etc.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-purple">Step 2</span>
+      <h5>Authorization</h5>
+      <p><i>What are you allowed to do?</i> — Checking permissions after identity is confirmed.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-teal">Step 3</span>
+      <h5>Accounting (Audit)</h5>
+      <p><i>What did you do?</i> — Logging all actions for review and forensics.</p>
+    </div>
+  </div>
+
+  <h4>Types of Access Control Models</h4>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-blue">DAC</span>
+    <h5>Discretionary Access Control</h5>
+    <p>The owner of a resource decides who can access it. Example: File owner sets read/write permissions for other users. Used in most OS (Windows, Linux). Flexible but risky — owners may make bad decisions.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-purple">MAC</span>
+    <h5>Mandatory Access Control</h5>
+    <p>The system enforces access based on security labels. Users cannot override it. Used in military/government — classified documents have labels like "Top Secret." Users with lower clearance cannot access higher-labeled data. Very strict.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-teal">RBAC</span>
+    <h5>Role-Based Access Control</h5>
+    <p>Access is based on a user's role (job function), not individual identity. Example: All "nurses" can view patient records; all "doctors" can also edit them; "billing" can only see payment info. Very common in enterprise systems.</p>
+    <div class="analogy" style="margin-top:8px">Like a hotel key card — your card opens your room, the gym, and the pool (based on your membership type), but not other guests' rooms.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <span class="badge badge-amber">ABAC</span>
+    <h5>Attribute-Based Access Control</h5>
+    <p>Access is granted based on attributes of user, resource, and environment. Example: "Allow access if user is in Finance department AND it's business hours AND the document is tagged 'Finance'." Very flexible and fine-grained.</p>
+  </div>
+
+  <h4>Access Control Mechanisms</h4>
+  <div class="grid2">
+    <div class="card">
+      <h5>Access Control List (ACL)</h5>
+      <p>A list attached to each resource specifying who can access it and what they can do. Example: File.txt → [Alice: Read/Write, Bob: Read, Charlie: No Access]</p>
+    </div>
+    <div class="card">
+      <h5>Capability Tokens</h5>
+      <p>User holds a "token" that proves their right to access a resource. Like a concert ticket — you hold the proof of access, not the resource. Opposite of ACL.</p>
+    </div>
+  </div>
+
+  <h4>Principle of Least Privilege</h4>
+  <div class="keyterm">
+    <strong>🔑 Golden Rule of Access Control</strong>
+    Every user, program, or system should be granted only the minimum permissions needed to perform their job — and nothing more. If an attacker compromises an account with least privilege, the damage is limited.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════ CHAPTER 5 -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-num">Chapter 05</div>
+    <div class="chapter-title">Intrusion Detection Systems (IDS)</div>
+    <div class="chapter-sub">Need · Methods · Types · Limitations</div>
+  </div>
+
+  <h3>Why Do We Need IDS? (The Need)</h3>
+  <p>Firewalls prevent unauthorized access at the boundary — but what if an attacker gets in? What if an insider is misusing access? A firewall can't catch everything. This is where IDS comes in.</p>
+
+  <div class="analogy">
+    <strong>🚨 Real-world analogy</strong>
+    A firewall is the locked door. An IDS is the security camera + alarm system inside the building. Even if someone breaks the lock, the alarm triggers. IDS monitors activity from the inside and alerts you when something suspicious is happening.
+  </div>
+
+  <div class="keyterm">
+    <strong>🔑 What is IDS?</strong>
+    An Intrusion Detection System (IDS) monitors network traffic and system activities for signs of malicious behavior or policy violations, and generates alerts when suspicious activity is detected. It detects — but does NOT automatically block. That's the job of an IPS (Intrusion Prevention System).
+  </div>
+
+  <h3>IDS vs IPS</h3>
+  <table class="comparison-table">
+    <tr><th>Feature</th><th>IDS (Detection)</th><th>IPS (Prevention)</th></tr>
+    <tr><td>Action</td><td>Detects and alerts</td><td>Detects, alerts, AND blocks</td></tr>
+    <tr><td>Position</td><td>Passive (monitors copy of traffic)</td><td>Active (sits inline in traffic path)</td></tr>
+    <tr><td>Blocking</td><td>No — only notifies</td><td>Yes — stops attacks in real-time</td></tr>
+    <tr><td>Risk of false positive</td><td>Lower impact</td><td>Higher (may block legitimate traffic)</td></tr>
+  </table>
+
+  <h3>IDS Detection Methods</h3>
+  <p>There are two fundamental ways an IDS figures out if something is an attack:</p>
+
+  <div class="card" style="margin-bottom:12px">
+    <span class="badge badge-blue">Method 1</span>
+    <h5>Signature-Based Detection (Misuse Detection)</h5>
+    <p>Maintains a database of known attack patterns (signatures). Compares incoming traffic against these signatures. If there's a match → alert! Like antivirus software that looks for known virus fingerprints.</p>
+    <div class="grid2" style="margin-top:10px">
+      <div style="font-size:13px;color:#0F6E56;background:#E1F5EE;padding:8px;border-radius:6px"><b>Advantages:</b> Very accurate for known attacks. Low false positives.</div>
+      <div style="font-size:13px;color:#993C1D;background:#FAECE7;padding:8px;border-radius:6px"><b>Disadvantages:</b> Cannot detect new/unknown (zero-day) attacks. Signatures must be updated constantly.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <span class="badge badge-purple">Method 2</span>
+    <h5>Anomaly-Based Detection (Statistical Detection)</h5>
+    <p>First learns "normal" behavior (baseline) — e.g., average traffic, login times, bytes transferred. Then flags anything that deviates significantly from normal as suspicious. Can detect new/unknown attacks.</p>
+    <div class="analogy" style="margin-top:8px">Like a bank fraud system: it knows you usually spend ₹2,000/day in Pune. If suddenly ₹50,000 is spent in Moscow, it flags it — even if it's not a "known" fraud pattern.</div>
+    <div class="grid2" style="margin-top:10px">
+      <div style="font-size:13px;color:#0F6E56;background:#E1F5EE;padding:8px;border-radius:6px"><b>Advantages:</b> Can catch zero-day attacks. Adapts to evolving threats.</div>
+      <div style="font-size:13px;color:#993C1D;background:#FAECE7;padding:8px;border-radius:6px"><b>Disadvantages:</b> Higher false positive rate. Normal behavior is hard to define precisely.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <span class="badge badge-teal">Method 3</span>
+    <h5>Heuristic / Rule-Based Detection</h5>
+    <p>Uses expert-defined rules and heuristics (educated guesses) to identify suspicious patterns. Falls between signature and anomaly methods — rules are broader than signatures but not purely statistical.</p>
+  </div>
+
+  <h3>Types of IDS — Based on Where They Monitor</h3>
+
+  <div class="arch-diagram" style="text-align:left;padding:1.25rem 1.5rem">
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:16px;text-transform:uppercase;letter-spacing:0.05em;text-align:center">IDS Placement in Network</div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="arch-box blue" style="min-width:80px;text-align:center;font-size:12px">NIDS</div>
+        <div>
+          <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Network-based IDS (NIDS)</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);margin-top:2px">Monitors an entire network segment. Placed at strategic points — usually near the firewall or router. Analyzes all packets flowing through the network. Like a police patrol car monitoring a whole street.</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="arch-box purple" style="min-width:80px;text-align:center;font-size:12px">HIDS</div>
+        <div>
+          <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Host-based IDS (HIDS)</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);margin-top:2px">Installed on a single host/computer. Monitors that computer's activities — file changes, system calls, login attempts, process behavior. Like a security camera specifically inside your own room. More detailed but only covers one machine.</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="arch-box teal" style="min-width:80px;text-align:center;font-size:12px">Hybrid</div>
+        <div>
+          <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Hybrid IDS</div>
+          <div style="font-size:13px;color:var(--color-text-secondary);margin-top:2px">Combines NIDS and HIDS. Correlates data from both network and host sources. More comprehensive view. Best of both worlds but more complex to manage.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="comparison-table">
+    <tr><th>Feature</th><th>NIDS</th><th>HIDS</th></tr>
+    <tr><td>Scope</td><td>Entire network</td><td>Single host</td></tr>
+    <tr><td>Detects encrypted attacks</td><td>No (can't read encrypted data)</td><td>Yes (sees the decrypted content)</td></tr>
+    <tr><td>Performance impact on host</td><td>None</td><td>Some (runs on the machine)</td></tr>
+    <tr><td>Can detect insider misuse</td><td>Partially</td><td>Yes (monitors all host activity)</td></tr>
+    <tr><td>Deployment</td><td>One sensor covers many hosts</td><td>Install on each host separately</td></tr>
+  </table>
+
+  <h3>Limitations and Challenges of IDS</h3>
+  <div class="grid2">
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>False Positives</h5><p>Normal traffic flagged as attack. Generates too many alerts → alert fatigue → real attacks get ignored.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>False Negatives</h5><p>Real attacks not detected. Dangerous — gives false sense of security. More common with signature-based IDS facing new attacks.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>Encrypted Traffic</h5><p>NIDS cannot inspect encrypted packets (HTTPS, VPNs). Attackers increasingly use encryption to hide malicious traffic.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>High Traffic Volume</h5><p>In large networks, analyzing every packet in real-time is computationally expensive and may miss packets.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>Evasion Techniques</h5><p>Attackers fragment packets, use polymorphic malware, or slowly drip attacks over days to avoid triggering IDS rules.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>No Active Response</h5><p>IDS only alerts — humans or IPS must act. Time between detection and response can allow significant damage.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════ CHAPTER 6 -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header">
+    <div class="chapter-num">Chapter 06</div>
+    <div class="chapter-title">Password Management</div>
+    <div class="chapter-sub">The weakest link — and how to strengthen it</div>
+  </div>
+
+  <p>Passwords are the first line of defense for authentication. Despite all the sophisticated security tech, most breaches happen because of weak, stolen, or reused passwords. Password management is both a technical and human challenge.</p>
+
+  <h3>Password Attacks</h3>
+  <div class="grid2">
+    <div class="card"><span class="badge badge-coral">Attack</span><h5>Brute Force</h5><p>Try every possible combination (aaa, aab, aac... zzz). Time-consuming but guaranteed to eventually work on weak passwords.</p></div>
+    <div class="card"><span class="badge badge-coral">Attack</span><h5>Dictionary Attack</h5><p>Try common words from a wordlist (password, 123456, admin, etc.). Much faster than brute force. Most passwords fall to this.</p></div>
+    <div class="card"><span class="badge badge-coral">Attack</span><h5>Rainbow Table Attack</h5><p>Use precomputed hash-to-password tables. Instantly reverses password hashes if no salt is used. Why salting is crucial.</p></div>
+    <div class="card"><span class="badge badge-coral">Attack</span><h5>Phishing</h5><p>Trick user into entering their password on a fake website. No technical hacking needed — pure deception.</p></div>
+    <div class="card"><span class="badge badge-coral">Attack</span><h5>Credential Stuffing</h5><p>Use passwords leaked from one breach to try logging into other sites. Works because people reuse passwords everywhere.</p></div>
+    <div class="card"><span class="badge badge-coral">Attack</span><h5>Shoulder Surfing</h5><p>Physically watching someone type their password. Simple but effective in crowded places.</p></div>
+  </div>
+
+  <h3>Password Storage — How Passwords Should Be Stored</h3>
+  <div class="warning-box">
+    <strong>⚠️ Critical Rule:</strong> Passwords must NEVER be stored in plain text. Even system administrators should not be able to read user passwords.
+  </div>
+
+  <div class="card" style="margin-bottom:10px">
+    <h5>Step 1: Hashing</h5>
+    <p>Password → run through a hash function (e.g., SHA-256) → store the hash. When user logs in, hash the input and compare. The original password is never stored.</p>
+  </div>
+  <div class="card" style="margin-bottom:10px">
+    <h5>Step 2: Salting</h5>
+    <p>Add a random value (salt) to the password before hashing. Even if two users have the same password, their hashes will be different. Defeats rainbow table attacks. Salt is stored alongside the hash (that's okay — it just needs to be random and unique per user).</p>
+    <div class="analogy" style="margin-top:8px">Like adding a unique fingerprint to each password before locking it. Two copies of "password123" become completely different when each gets a unique salt.</div>
+  </div>
+
+  <h3>Password Management Best Practices</h3>
+  <ul class="list-clean">
+    <li><b>Length over complexity</b> — a 16-char passphrase is stronger than a 8-char complex password</li>
+    <li><b>No reuse</b> — different password for every service</li>
+    <li><b>Multi-Factor Authentication (MFA)</b> — even if password is stolen, attacker needs the second factor</li>
+    <li><b>Password managers</b> — software that generates and stores unique strong passwords</li>
+    <li><b>Account lockout policies</b> — lock after N failed attempts to stop brute force</li>
+    <li><b>Password expiry</b> — enforce periodic changes (controversial — NIST now recommends only changing on breach)</li>
+    <li><b>Audit and logging</b> — log all failed and successful login attempts</li>
+  </ul>
+
+  <h3>Password Policy in Organizations</h3>
+  <div class="keyterm">
+    <strong>🔑 A good organizational password policy includes:</strong>
+    Minimum length (12+ chars), must include uppercase + lowercase + digits + special chars, no common words, no username in password, MFA enforced for admin accounts, automatic session timeout, and regular security awareness training for users.
+  </div>
+
+  <h3>Limitations and Challenges of Password Management</h3>
+  <div class="grid2">
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>Human Factor</h5><p>Users choose weak, memorable passwords. They write them down, share them, or reuse them across sites.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>Password Fatigue</h5><p>Too many accounts → too many passwords → users give up and use weak/repeated ones.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>Phishing Resistant?</h5><p>Even strong passwords can be stolen via phishing. Passwords alone are fundamentally insufficient.</p></div>
+    <div class="card"><span class="badge badge-red">Challenge</span><h5>Centralized Risk</h5><p>Password managers are convenient but a single point of failure — if hacked, all passwords are exposed.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════ CHAPTER 7 -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header">
+    <div class="chapter-num">Chapter 07</div>
+    <div class="chapter-title">Quick Revision &amp; Exam Q&amp;A</div>
+    <div class="chapter-sub">Tap each question to reveal the answer</div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+  <div style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:1rem" id="progress-label">Tap questions to reveal answers — track your revision progress</div>
+
+  <div class="quiz-section">
+    <h3 style="color:#534AB7;margin-bottom:12px">🔥 Firewall Questions</h3>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q1. Define firewall. What are its main characteristics?</div>
+      <div class="a">A firewall is a hardware/software security system that monitors and controls network traffic based on predefined security rules, positioned between trusted and untrusted networks.<br><br><b>Characteristics:</b> (1) All traffic passes through it (2) Only authorized traffic is permitted (3) The firewall itself is tamper-proof (4) Transparent to legitimate users (5) Provides logging and monitoring.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q2. Differentiate between Packet Filtering and Stateful Inspection firewalls.</div>
+      <div class="a">Packet Filtering: Inspects each packet independently, checks header info (IP, port, protocol), no memory of previous packets, fast but limited.<br><br>Stateful Inspection: Tracks the state of active connections, understands whether a packet belongs to an existing session, much smarter, can detect anomalies in connection flow that packet filtering misses.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q3. What is a DMZ? Explain the Screened Subnet Architecture.</div>
+      <div class="a">DMZ (De-Militarized Zone) is a neutral network segment between the internet and the internal network. The Screened Subnet Architecture places two firewalls: an outer firewall between internet and DMZ, and an inner firewall between DMZ and internal network. Public servers (web, email) reside in the DMZ. Even if the DMZ is breached, the inner network is still protected by the second firewall.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q4. List any 4 limitations of firewalls.</div>
+      <div class="a">(1) Cannot stop insider threats — authorized users misusing access bypass the firewall<br>(2) Cannot detect malware in permitted traffic — e.g., virus in email attachment from allowed sender<br>(3) Cannot prevent social engineering — phishing attacks that trick users<br>(4) Performance overhead — deep inspection slows network<br>(5) Ineffective if bypassed — USB drives, unauthorized modems circumvent the firewall entirely.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+  </div>
+
+  <div class="quiz-section">
+    <h3 style="color:#1D9E75;margin-bottom:12px">🚨 IDS Questions</h3>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q5. What is IDS? Why is it needed despite having a firewall?</div>
+      <div class="a">IDS (Intrusion Detection System) monitors network/system activity for signs of attacks and generates alerts. It is needed because firewalls only protect the perimeter — they can't detect insider threats, attackers who got past the firewall, compromised internal systems, or attacks that use allowed protocols. IDS provides detection inside the network that the firewall cannot.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q6. Compare Signature-based vs Anomaly-based IDS detection methods.</div>
+      <div class="a">Signature-based: Uses a database of known attack patterns. Highly accurate for known attacks. Cannot detect new (zero-day) attacks. Requires constant updates.<br><br>Anomaly-based: Establishes a baseline of normal behavior. Flags deviations. Can detect unknown attacks. Higher false positive rate. Harder to configure.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q7. What is the difference between NIDS and HIDS?</div>
+      <div class="a">NIDS (Network-based IDS): Monitors all traffic on a network segment. One sensor covers many systems. Cannot inspect encrypted traffic. Good for detecting network-level attacks.<br><br>HIDS (Host-based IDS): Installed on individual machines. Monitors that host's processes, files, and system calls. Can detect insider misuse and encrypted attacks (since it sees post-decryption). More resource-intensive per host.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q8. What are false positives and false negatives in IDS?</div>
+      <div class="a">False Positive: IDS alerts on legitimate/normal traffic, treating it as an attack. Problem: Alert fatigue — security team gets overwhelmed and starts ignoring alerts, eventually missing real attacks.<br><br>False Negative: IDS fails to detect a real attack. Extremely dangerous — gives a false sense of security while attackers operate undetected. Both represent failures of the IDS system.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+  </div>
+
+  <div class="quiz-section">
+    <h3 style="color:#BA7517;margin-bottom:12px">🔐 Access Control &amp; Passwords</h3>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q9. Explain DAC, MAC, and RBAC with examples.</div>
+      <div class="a">DAC (Discretionary): Resource owner sets permissions. Example: Alice owns a file and grants Bob read access. Flexible but risky.<br><br>MAC (Mandatory): System-enforced labels (Top Secret, Secret, Unclassified). Users cannot override. Government/military use. Strict.<br><br>RBAC (Role-Based): Access based on job role, not individual. Example: All nurses see patient records; only doctors can edit them. Most common in enterprise environments.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q10. What is a Trusted Computing Base (TCB)?</div>
+      <div class="a">The TCB is the combination of all hardware, software, and firmware components responsible for enforcing the security policy of a computer system. It is the "trusted kernel" of the system. If any part of the TCB is compromised, the entire security of the system is compromised. It must be as small and simple as possible to minimize attack surface.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q11. Why should passwords be hashed and salted? Explain rainbow table attacks.</div>
+      <div class="a">Passwords are hashed so the original password is never stored — only its hash. Even admins can't read passwords.<br><br>Rainbow Table Attack: Attackers precompute a huge table of hash → password mappings. They simply look up the hash in the table to find the password instantly.<br><br>Salting defeats this: A unique random "salt" is added to each password before hashing. Two identical passwords produce completely different hashes. The attacker's precomputed rainbow table is useless because it didn't account for your unique salt.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+    <div class="q-item" onclick="toggle(this)">
+      <div class="q">Q12. What is the Principle of Least Privilege?</div>
+      <div class="a">Every user, process, or system component should be granted only the minimum level of access/permissions required to perform their specific job — and nothing more. This limits the damage an attacker can cause if they compromise an account. Example: A database backup program only needs read access — it should not have admin permissions to modify or delete tables.</div>
+      <div class="q-hint">Tap to reveal answer</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;padding:1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);text-align:center">
+    <div style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px">Need to go deeper on any topic?</div>
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:10px">Ask me to explain any concept further, generate more practice questions, or create memory tricks!</div>
+    <button onclick="sendPrompt('Give me 5 more exam questions on IDS and firewalls with answers')" style="font-size:13px;padding:7px 14px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:transparent;color:var(--color-text-primary);cursor:pointer">More Practice Questions ↗</button>
+  </div>
+</div>
+
+<script>
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+let opened=0;const total=12;
+function toggle(el){
+  const wasOpen=el.classList.contains('open');
+  if(!wasOpen){opened=Math.min(opened+1,total);}
+  el.classList.toggle('open');
+  const pct=Math.round((opened/total)*100);
+  document.getElementById('progress').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=opened+' of '+total+' answers revealed ('+pct+'% revised)';
+}
+</script>
+</div>

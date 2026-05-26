@@ -1,0 +1,647 @@
+
+<style>
+  :root {
+    --color-background-primary: #0f1117;
+    --color-background-secondary: #171b24;
+    --color-background-info: #10243a;
+    --color-background-warning: #2a2113;
+    --color-background-success: #13251b;
+    --color-border-secondary: #323847;
+    --color-border-tertiary: #252b38;
+    --color-text-primary: #e8edf5;
+    --color-text-secondary: #aab4c3;
+    --color-text-tertiary: #7d8796;
+    --color-text-info: #7db7f0;
+    --color-text-warning: #e0aa57;
+    --color-text-success: #76c994;
+    --border-radius-md: 6px;
+    --border-radius-lg: 8px;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--color-background-primary); }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background: var(--color-background-primary);
+  }
+  .book { width: calc(100% - 3rem); max-width: none; margin: 0 auto; padding: 2rem 0 3rem; }
+
+  .toc { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 2rem; }
+  .toc h2 { font-size: 15px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 0.75rem; }
+  .toc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+  .toc-item { font-size: 13px; color: var(--color-text-info); cursor: pointer; padding: 4px 8px; border-radius: var(--border-radius-md); }
+  .toc-item:hover { background: var(--color-background-info); }
+
+  .chapter { margin-bottom: 3rem; border-left: 3px solid; padding-left: 1.5rem; }
+  .ch-blue { border-color: #378ADD; }
+  .ch-purple { border-color: #7F77DD; }
+  .ch-teal { border-color: #1D9E75; }
+  .ch-coral { border-color: #D85A30; }
+  .ch-amber { border-color: #BA7517; }
+  .ch-pink { border-color: #D4537E; }
+
+  .ch-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .ch-sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.25rem; }
+
+  .section { margin-bottom: 1.75rem; }
+  .sec-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 400; }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-green { background: #EAF3DE; color: #27500A; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-red { background: #FCEBEB; color: #791F1F; }
+
+  p { font-size: 16px; line-height: 1.75; color: var(--color-text-primary); margin-bottom: 0.85rem; }
+
+  .analogy { background: var(--color-background-warning); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; margin: 0.75rem 0; font-size: 14px; color: var(--color-text-primary); }
+  .analogy strong { color: var(--color-text-warning); font-weight: 500; }
+
+  .key-box { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 1rem 1.25rem; margin: 0.75rem 0; }
+  .key-box-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .kv-row { display: flex; gap: 10px; margin-bottom: 5px; font-size: 15px; line-height: 1.65; }
+  .kv-label { color: var(--color-text-secondary); min-width: 110px; flex-shrink: 0; }
+  .kv-val { color: var(--color-text-primary); }
+
+  .steps { list-style: none; padding: 0; margin: 0.75rem 0; }
+  .steps li { display: flex; gap: 12px; margin-bottom: 0.85rem; font-size: 15px; line-height: 1.65; }
+  .step-num { background: #E6F1FB; color: #0C447C; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; margin-top: 1px; }
+  .step-num.purple { background: #EEEDFE; color: #3C3489; }
+  .step-num.teal { background: #E1F5EE; color: #085041; }
+  .step-num.coral { background: #FAECE7; color: #712B13; }
+  .step-num.amber { background: #FAEEDA; color: #633806; }
+  .step-num.pink { background: #FBEAF0; color: #72243E; }
+
+  .formula { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-primary); margin: 0.75rem 0; }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1rem 0; }
+  .mini-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.85rem; }
+  .mini-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .mini-body { font-size: 13px; line-height: 1.6; color: var(--color-text-secondary); }
+
+  .exam-tip { background: var(--color-background-success); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; margin: 0.75rem 0; font-size: 14px; color: var(--color-text-primary); }
+  .exam-tip strong { color: var(--color-text-success); font-weight: 500; }
+
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 2rem 0; }
+
+  .ask-btn { background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--color-text-info); margin-top: 0.75rem; margin-right: 6px; }
+  .ask-btn:hover { background: var(--color-background-info); }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.5rem 0; }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--color-background-secondary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 1rem 0; }
+  th { background: var(--color-background-secondary); font-weight: 500; text-align: left; padding: 10px 12px; border: 0.5px solid var(--color-border-tertiary); }
+  td { padding: 9px 12px; border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; }
+
+  @media (min-width: 1000px) {
+    .toc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .chapter { padding-left: 2rem; }
+    .two-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 700px) {
+    .book { width: calc(100% - 2rem); padding-top: 1rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .kv-row { flex-direction: column; gap: 2px; }
+  }
+</style>
+
+<div class="book">
+  <h2 style="sr-only">Unit III – Public Key and Management Study Guide</h2>
+
+  <div style="margin-bottom: 1.5rem;">
+    <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">UNIT III</div>
+    <div style="font-size: 26px; font-weight: 500; color: var(--color-text-primary);">Public Key & Key Management</div>
+    <div style="font-size: 14px; color: var(--color-text-secondary); margin-top: 4px;">Complete concept-by-concept guide — zero prior knowledge needed</div>
+  </div>
+
+  <div class="toc">
+    <h2>Contents — click any topic</h2>
+    <div class="toc-grid">
+      <div class="toc-item" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})">1. Public Key Cryptography</div>
+      <div class="toc-item" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})">2. RSA Algorithm</div>
+      <div class="toc-item" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})">3. Key Distribution</div>
+      <div class="toc-item" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})">4. Diffie-Hellman Exchange</div>
+      <div class="toc-item" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})">5. Elliptic Curve Cryptography</div>
+      <div class="toc-item" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})">6. Authentication Methods</div>
+      <div class="toc-item" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})">7. Message Digest / Hash</div>
+      <div class="toc-item" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})">8. Kerberos</div>
+      <div class="toc-item" onclick="document.getElementById('s9').scrollIntoView({behavior:'smooth'})">9. X.509 Authentication</div>
+      <div class="toc-item" onclick="document.getElementById('s10').scrollIntoView({behavior:'smooth'})">10. Digital Signatures & DSS</div>
+    </div>
+  </div>
+
+  <!-- ===== 1. PUBLIC KEY CRYPTOGRAPHY ===== -->
+  <div class="chapter ch-blue" id="s1">
+    <div class="ch-title">1. Public Key Cryptography</div>
+    <div class="ch-sub">The foundation of modern secure communication</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-bulb" aria-hidden="true"></i> What is it? <span class="badge badge-blue">Core Concept</span></div>
+      <p>Traditional (symmetric) cryptography uses <strong>one key</strong> to both lock and unlock data — like a house key. The problem: you must somehow give that key to the other person secretly, which is hard over the internet.</p>
+      <p>Public Key Cryptography (also called <strong>asymmetric cryptography</strong>) solves this by giving every person <strong>two mathematically linked keys</strong>:</p>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="mini-title" style="color:#185FA5;">🔓 Public Key</div>
+          <div class="mini-body">Shared openly with the world. Anyone can use it to <strong>encrypt</strong> a message to you, or to <strong>verify</strong> your signature.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title" style="color:#3B6D11;">🔐 Private Key</div>
+          <div class="mini-body">Kept secret by you. Used to <strong>decrypt</strong> messages meant for you, or to <strong>sign</strong> documents.</div>
+        </div>
+      </div>
+
+      <div class="analogy">
+        <strong>Real-world analogy:</strong> Think of a padlock and key. You give everyone an open padlock (public key). They lock their message and send it. Only you have the key (private key) to open it. No one else can, even those who have copies of the padlock.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Key Properties</div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Encrypting with public key → only private key can decrypt</span></li>
+        <li><span class="step-num">2</span><span>Signing with private key → anyone with public key can verify</span></li>
+        <li><span class="step-num">3</span><span>Computationally infeasible to derive private key from public key</span></li>
+        <li><span class="step-num">4</span><span>Based on hard mathematical problems (factoring, discrete log)</span></li>
+      </ul>
+    </div>
+
+    <div class="exam-tip"><strong>Exam tip:</strong> Be ready to compare symmetric vs asymmetric. Symmetric = fast, shared key problem. Asymmetric = slow, no shared key problem, uses key pairs.</div>
+    <button class="ask-btn" onclick="sendPrompt('Give me 5 exam questions on Public Key Cryptography from Unit 3')">Practice questions ↗</button>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 2. RSA ===== -->
+  <div class="chapter ch-purple" id="s2">
+    <div class="ch-title">2. RSA Algorithm</div>
+    <div class="ch-sub">Rivest–Shamir–Adleman — the most widely used public key algorithm</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-math" aria-hidden="true"></i> Core Idea</div>
+      <p>RSA is based on the fact that multiplying two large prime numbers is easy, but <strong>factoring the result back into those primes is extremely hard</strong>. This one-way difficulty is what makes RSA secure.</p>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Key Generation Steps</div>
+      <ul class="steps">
+        <li><span class="step-num purple">1</span><span>Choose two large prime numbers <strong>p</strong> and <strong>q</strong></span></li>
+        <li><span class="step-num purple">2</span><span>Compute <strong>n = p × q</strong> (called the modulus)</span></li>
+        <li><span class="step-num purple">3</span><span>Compute <strong>φ(n) = (p−1)(q−1)</strong> (Euler's totient)</span></li>
+        <li><span class="step-num purple">4</span><span>Choose <strong>e</strong> such that 1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1</span></li>
+        <li><span class="step-num purple">5</span><span>Compute <strong>d</strong> such that <strong>d × e ≡ 1 (mod φ(n))</strong></span></li>
+      </ul>
+
+      <div class="key-box">
+        <div class="key-box-title">Result</div>
+        <div class="kv-row"><span class="kv-label">Public key</span><span class="kv-val">(e, n) — share this with everyone</span></div>
+        <div class="kv-row"><span class="kv-label">Private key</span><span class="kv-val">(d, n) — keep this secret</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Encryption & Decryption</div>
+      <div class="formula">Encryption: C = M^e mod n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(C = ciphertext, M = message)
+Decryption: M = C^d mod n</div>
+      <div class="analogy"><strong>Simple example:</strong> p=61, q=53 → n=3233, φ(n)=3120, e=17, d=2753. If M=65, then C = 65^17 mod 3233 = 2790. Decrypt: 2790^2753 mod 3233 = 65.</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Key Length & Security</div>
+      <table>
+        <tr><th>Key Size</th><th>Status</th><th>Use Case</th></tr>
+        <tr><td>512-bit</td><td>Broken / Insecure</td><td>Never use</td></tr>
+        <tr><td>1024-bit</td><td>Weak</td><td>Legacy only</td></tr>
+        <tr><td>2048-bit</td><td>Current standard</td><td>Most systems today</td></tr>
+        <tr><td>4096-bit</td><td>High security</td><td>Long-term data</td></tr>
+      </table>
+      <p>Security relies on the <strong>Integer Factorization Problem</strong>. Longer keys = harder to factor = more secure, but also slower.</p>
+    </div>
+
+    <div class="exam-tip"><strong>Exam tip:</strong> Know all 5 key generation steps by heart. Also know: Encryption uses public key (e,n), Decryption uses private key (d,n). Security = hardness of factoring n.</div>
+    <button class="ask-btn" onclick="sendPrompt('Explain RSA key generation with a small numerical example')">Numerical example ↗</button>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 3. KEY DISTRIBUTION ===== -->
+  <div class="chapter ch-teal" id="s3">
+    <div class="ch-title">3. Key Distribution</div>
+    <div class="ch-sub">The problem of safely getting keys to the right people</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-share" aria-hidden="true"></i> The Problem</div>
+      <p>Even with public key cryptography, how do you know that the public key you received actually belongs to who you think it does? An attacker could swap in their own key (Man-in-the-Middle attack).</p>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Solutions for Public Key Distribution</div>
+      <ul class="steps">
+        <li><span class="step-num teal">1</span><span><strong>Public announcement:</strong> User broadcasts public key directly. Problem — anyone can forge it.</span></li>
+        <li><span class="step-num teal">2</span><span><strong>Public directory:</strong> Trusted directory publishes keys. Problem — directory can be tampered.</span></li>
+        <li><span class="step-num teal">3</span><span><strong>Public key authority (PKA):</strong> Centralized server holds keys, contacted in real time. Problem — bottleneck, single point of failure.</span></li>
+        <li><span class="step-num teal">4</span><span><strong>Public key certificates (PKI):</strong> A trusted Certificate Authority (CA) digitally signs your public key. This is the modern standard used in HTTPS.</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">For Symmetric Key Distribution — Use a KDC</div>
+      <p>A Key Distribution Center (KDC) is a trusted third party that issues session keys. Each user shares a master key only with the KDC. To communicate, both parties get a temporary session key from KDC.</p>
+      <div class="analogy"><strong>Analogy:</strong> KDC is like a hotel reception. You and your friend each have a room key (master key). Reception gives you a temporary key to a shared meeting room (session key) whenever you need to talk privately.</div>
+    </div>
+    <div class="exam-tip"><strong>Exam tip:</strong> Know all 4 public key distribution methods and their flaws. PKI with CA is the best/current approach.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 4. DIFFIE-HELLMAN ===== -->
+  <div class="chapter ch-coral" id="s4">
+    <div class="ch-title">4. Diffie-Hellman Key Exchange</div>
+    <div class="ch-sub">Agreeing on a shared secret over a public channel — without ever sending the secret</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-arrows-exchange" aria-hidden="true"></i> Core Concept</div>
+      <p>Diffie-Hellman (DH) allows two parties to establish a <strong>shared secret over an insecure channel</strong> without that secret ever being transmitted. It's based on the <strong>Discrete Logarithm Problem</strong>.</p>
+      <div class="analogy">
+        <strong>Paint mixing analogy:</strong> Alice and Bob agree on a common paint color (public). Each adds their own secret color and shares the mix publicly. Then each adds the other's mix to their own secret — both end up with the same final color. An eavesdropper can't figure out the secret colors just from seeing the public mixes.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">How It Works (Step by Step)</div>
+      <ul class="steps">
+        <li><span class="step-num coral">1</span><span>Agree publicly on prime <strong>p</strong> and base <strong>g</strong> (primitive root of p)</span></li>
+        <li><span class="step-num coral">2</span><span>Alice picks secret <strong>a</strong>, computes <strong>A = g^a mod p</strong>, sends A to Bob</span></li>
+        <li><span class="step-num coral">3</span><span>Bob picks secret <strong>b</strong>, computes <strong>B = g^b mod p</strong>, sends B to Alice</span></li>
+        <li><span class="step-num coral">4</span><span>Alice computes shared key: <strong>s = B^a mod p</strong></span></li>
+        <li><span class="step-num coral">5</span><span>Bob computes shared key: <strong>s = A^b mod p</strong></span></li>
+        <li><span class="step-num coral">6</span><span>Both get the same s = g^(ab) mod p. Attacker only sees g, p, A, B — can't find s easily.</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Vulnerability</div>
+      <p>DH is vulnerable to <strong>Man-in-the-Middle (MITM) attacks</strong> — an attacker can intercept and substitute both A and B. Solution: use DH with authentication (e.g., signed certificates).</p>
+    </div>
+    <div class="exam-tip"><strong>Exam tip:</strong> Know the 6 steps. Key formula: shared secret = g^(ab) mod p. Security = hardness of discrete logarithm. Main weakness = MITM.</div>
+    <button class="ask-btn" onclick="sendPrompt('Give a numerical Diffie-Hellman example with small numbers like p=23, g=5')">Numerical example ↗</button>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 5. ELLIPTIC CURVE ===== -->
+  <div class="chapter ch-amber" id="s5">
+    <div class="ch-title">5. Elliptic Curve Cryptography (ECC)</div>
+    <div class="ch-sub">Stronger security with smaller key sizes</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-chart-dots" aria-hidden="true"></i> What is an Elliptic Curve?</div>
+      <p>An elliptic curve is defined by the equation: <strong>y² = x³ + ax + b</strong>. It's a smooth curve with special mathematical properties over a finite field (mod a prime p).</p>
+      <div class="formula">y² = x³ + ax + b (mod p)
+Points on curve + a special "point at infinity" form a group.</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Elliptic Curve Arithmetic</div>
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="mini-title">Point Addition</div>
+          <div class="mini-body">Add two points P and Q on the curve → get another point R. Draw a line through P and Q; it hits the curve at a 3rd point; reflect over x-axis = R.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Scalar Multiplication</div>
+          <div class="mini-body">kP = P + P + P... (k times). This is easy to compute forward, but given Q = kP and P, finding k is the <strong>ECDLP</strong> — computationally hard.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Elliptic Curve Cryptography</div>
+      <p>Works like Diffie-Hellman but on the elliptic curve group instead. Key exchange:</p>
+      <ul class="steps">
+        <li><span class="step-num amber">1</span><span>Public: curve parameters and base point G</span></li>
+        <li><span class="step-num amber">2</span><span>Alice: private key = integer a, public key = aG</span></li>
+        <li><span class="step-num amber">3</span><span>Bob: private key = integer b, public key = bG</span></li>
+        <li><span class="step-num amber">4</span><span>Shared secret = abG (both compute same point)</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Why ECC is better than RSA</div>
+      <table>
+        <tr><th>Security Level</th><th>RSA Key Size</th><th>ECC Key Size</th></tr>
+        <tr><td>80-bit</td><td>1024-bit</td><td>160-bit</td></tr>
+        <tr><td>112-bit</td><td>2048-bit</td><td>224-bit</td></tr>
+        <tr><td>128-bit</td><td>3072-bit</td><td>256-bit</td></tr>
+      </table>
+      <p>ECC gives <strong>same security with much smaller keys</strong> → faster, less power, ideal for mobile/IoT.</p>
+    </div>
+
+    <div class="exam-tip"><strong>Exam tip:</strong> Know the curve equation, ECDLP definition, key size comparison, and that ECC = DH on elliptic curves. Security = hardness of ECDLP.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 6. AUTHENTICATION ===== -->
+  <div class="chapter ch-blue" id="s6">
+    <div class="ch-title">6. Authentication Methods</div>
+    <div class="ch-sub">Proving identity — you are who you say you are</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-user-check" aria-hidden="true"></i> What is Authentication?</div>
+      <p>Authentication verifies that a message or person is genuine. It answers: <strong>"Is this really from Alice?"</strong> and <strong>"Has the message been tampered with?"</strong></p>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Three Factors of Authentication</div>
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="mini-title" style="color:#185FA5;">Something you know</div>
+          <div class="mini-body">Passwords, PINs, security questions</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title" style="color:#3B6D11;">Something you have</div>
+          <div class="mini-body">Smart card, token, phone (OTP)</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title" style="color:#D85A30;">Something you are</div>
+          <div class="mini-body">Biometrics — fingerprint, iris, face</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title" style="color:#993556;">Multi-factor (MFA)</div>
+          <div class="mini-body">Combining 2+ factors. Much stronger.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Challenge-Response Authentication</div>
+      <p>One of the most common protocols:</p>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Server sends a random <strong>challenge</strong> (nonce) to the user</span></li>
+        <li><span class="step-num">2</span><span>User signs/encrypts the challenge with their private key</span></li>
+        <li><span class="step-num">3</span><span>Server verifies with user's public key — proves user holds the private key</span></li>
+      </ul>
+      <div class="analogy"><strong>Analogy:</strong> "Prove you're Alice — solve this random puzzle only Alice can solve using her secret." If solved correctly, identity confirmed.</div>
+    </div>
+    <div class="exam-tip"><strong>Exam tip:</strong> Know the 3 authentication factors. Know challenge-response steps. Be able to explain why passwords alone are weak.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 7. MESSAGE DIGEST ===== -->
+  <div class="chapter ch-purple" id="s7">
+    <div class="ch-title">7. Message Digest (Hash Functions)</div>
+    <div class="ch-sub">Fingerprinting data to detect tampering</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-fingerprint" aria-hidden="true"></i> What is a Hash Function?</div>
+      <p>A hash function takes any input and produces a <strong>fixed-size digest (fingerprint)</strong>. Even a tiny change in input produces a completely different hash. It's a one-way function — you can't reverse it.</p>
+      <div class="formula">H("Hello World") = b94d27b9...  (SHA-256)
+H("Hello world") = 64ec88ca...  (completely different!)</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Properties a Good Hash Must Have</div>
+      <ul class="steps">
+        <li><span class="step-num purple">1</span><span><strong>Pre-image resistance:</strong> Given hash h, can't find input m such that H(m)=h</span></li>
+        <li><span class="step-num purple">2</span><span><strong>Second pre-image resistance:</strong> Given m1, can't find m2 with same hash</span></li>
+        <li><span class="step-num purple">3</span><span><strong>Collision resistance:</strong> Computationally infeasible to find any two inputs with same hash</span></li>
+        <li><span class="step-num purple">4</span><span><strong>Avalanche effect:</strong> Small change in input → large change in hash</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Common Hash Algorithms</div>
+      <table>
+        <tr><th>Algorithm</th><th>Output Size</th><th>Status</th></tr>
+        <tr><td>MD5</td><td>128-bit</td><td>Broken (collisions found), avoid</td></tr>
+        <tr><td>SHA-1</td><td>160-bit</td><td>Deprecated, weak</td></tr>
+        <tr><td>SHA-256</td><td>256-bit</td><td>Current standard</td></tr>
+        <tr><td>SHA-512</td><td>512-bit</td><td>High security</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Uses of Message Digests</div>
+      <div class="tag-row">
+        <span class="tag">Data integrity verification</span>
+        <span class="tag">Password storage</span>
+        <span class="tag">Digital signatures</span>
+        <span class="tag">File checksums</span>
+        <span class="tag">MACs (Message Auth Codes)</span>
+        <span class="tag">Blockchain</span>
+      </div>
+    </div>
+    <div class="exam-tip"><strong>Exam tip:</strong> Know all 4 properties (especially collision resistance). Know SHA-256 is current standard. MD5 is broken. Hash ≠ encryption (it's one-way and no key).</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 8. KERBEROS ===== -->
+  <div class="chapter ch-teal" id="s8">
+    <div class="ch-title">8. Kerberos</div>
+    <div class="ch-sub">Network authentication using tickets — trusted third party protocol</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-ticket" aria-hidden="true"></i> What is Kerberos?</div>
+      <p>Kerberos is a <strong>network authentication protocol</strong> designed for client-server environments. It uses symmetric cryptography and a trusted third party to allow nodes to prove their identity securely — even over an insecure network.</p>
+      <div class="analogy"><strong>Analogy:</strong> Like an airport. You show your passport (identity) to check-in → get a boarding pass (ticket). You show the boarding pass at the gate (server) without showing your passport again. The boarding pass is time-limited.</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Three Entities in Kerberos</div>
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="mini-title">KDC (Key Distribution Center)</div>
+          <div class="mini-body">Trusted third party. Contains two sub-components: Authentication Server (AS) and Ticket Granting Server (TGS).</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Client (User)</div>
+          <div class="mini-body">Wants to access a network service. Authenticates once, gets a ticket, uses it many times.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Service Server (SS)</div>
+          <div class="mini-body">The actual service being accessed (e.g., file server, print server). Trusts tickets from KDC.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Kerberos Authentication Flow</div>
+      <ul class="steps">
+        <li><span class="step-num teal">1</span><span>Client sends username to <strong>AS (Authentication Server)</strong></span></li>
+        <li><span class="step-num teal">2</span><span>AS sends back a <strong>TGT (Ticket Granting Ticket)</strong> encrypted with client's key</span></li>
+        <li><span class="step-num teal">3</span><span>Client decrypts TGT using password, sends TGT to <strong>TGS</strong> requesting access to service</span></li>
+        <li><span class="step-num teal">4</span><span>TGS verifies TGT and sends a <strong>service ticket</strong> (session key)</span></li>
+        <li><span class="step-num teal">5</span><span>Client presents service ticket to the <strong>Service Server (SS)</strong></span></li>
+        <li><span class="step-num teal">6</span><span>SS verifies ticket and grants access. No password ever sent over network!</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Key Features</div>
+      <div class="tag-row">
+        <span class="tag">Single Sign-On (SSO)</span>
+        <span class="tag">Tickets are time-limited</span>
+        <span class="tag">Mutual authentication</span>
+        <span class="tag">Password never transmitted</span>
+        <span class="tag">Uses symmetric crypto</span>
+      </div>
+    </div>
+    <div class="exam-tip"><strong>Exam tip:</strong> Know AS vs TGS distinction. Know TGT vs Service Ticket. Know the 6 steps. Common exam Q: "Why is Kerberos better than simple password auth?" → replay protection, SSO, mutual auth.</div>
+    <button class="ask-btn" onclick="sendPrompt('Explain Kerberos authentication flow in detail with diagram description')">Explain in detail ↗</button>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 9. X.509 ===== -->
+  <div class="chapter ch-coral" id="s9">
+    <div class="ch-title">9. X.509 Authentication Service</div>
+    <div class="ch-sub">Digital certificates — the ID cards of the internet</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-certificate" aria-hidden="true"></i> What is X.509?</div>
+      <p>X.509 is a standard that defines the format of <strong>public key certificates</strong>. These certificates bind a public key to an identity (person, website, organization), and are signed by a <strong>Certificate Authority (CA)</strong>. This is the backbone of HTTPS on the web.</p>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Contents of an X.509 Certificate</div>
+      <div class="key-box">
+        <div class="key-box-title">Certificate Fields</div>
+        <div class="kv-row"><span class="kv-label">Version</span><span class="kv-val">X.509 version (v1, v2, v3)</span></div>
+        <div class="kv-row"><span class="kv-label">Serial Number</span><span class="kv-val">Unique ID assigned by CA</span></div>
+        <div class="kv-row"><span class="kv-label">Issuer</span><span class="kv-val">Name of the CA that issued the cert</span></div>
+        <div class="kv-row"><span class="kv-label">Subject</span><span class="kv-val">Name of the entity the cert belongs to</span></div>
+        <div class="kv-row"><span class="kv-label">Public Key</span><span class="kv-val">The subject's public key + algorithm</span></div>
+        <div class="kv-row"><span class="kv-label">Validity Period</span><span class="kv-val">Not-before and not-after dates</span></div>
+        <div class="kv-row"><span class="kv-label">CA Signature</span><span class="kv-val">CA's digital signature over all fields</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Certificate Chain of Trust</div>
+      <ul class="steps">
+        <li><span class="step-num coral">1</span><span><strong>Root CA:</strong> Self-signed, pre-installed in your browser/OS. You trust it implicitly.</span></li>
+        <li><span class="step-num coral">2</span><span><strong>Intermediate CA:</strong> Signed by Root CA. Limits exposure of Root CA's private key.</span></li>
+        <li><span class="step-num coral">3</span><span><strong>End-entity cert:</strong> Issued to websites/users by Intermediate CA.</span></li>
+        <li><span class="step-num coral">4</span><span>Each cert is verified by checking the signature of the cert above it.</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">X.509 Authentication Protocol</div>
+      <p>X.509 supports <strong>one-way, two-way, and three-way authentication</strong>:</p>
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="mini-title">One-way</div>
+          <div class="mini-body">A authenticates to B. B does not authenticate to A. (Basic)</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Two-way</div>
+          <div class="mini-body">A authenticates to B AND B authenticates to A. (Mutual TLS)</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Three-way</div>
+          <div class="mini-body">Adds a timestamp exchange to prevent replay attacks. No synchronized clocks needed.</div>
+        </div>
+      </div>
+    </div>
+    <div class="exam-tip"><strong>Exam tip:</strong> Know certificate fields. Know 1-way vs 2-way vs 3-way auth. Know what CA does (signs the cert, binds identity to public key). X.509 v3 is the current version with extensions.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===== 10. DIGITAL SIGNATURES ===== -->
+  <div class="chapter ch-pink" id="s10">
+    <div class="ch-title">10. Digital Signatures & DSS</div>
+    <div class="ch-sub">Proving authorship and integrity — the electronic equivalent of a handwritten signature</div>
+
+    <div class="section">
+      <div class="sec-title"><i class="ti ti-writing" aria-hidden="true"></i> What is a Digital Signature?</div>
+      <p>A digital signature is a cryptographic mechanism that provides:</p>
+      <div class="tag-row">
+        <span class="tag">Authentication (proves who signed)</span>
+        <span class="tag">Integrity (detects tampering)</span>
+        <span class="tag">Non-repudiation (signer can't deny)</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">How Digital Signatures Work</div>
+      <ul class="steps">
+        <li><span class="step-num pink">1</span><span><strong>Signing:</strong> Alice hashes the message → H(M). Then encrypts hash with her <strong>private key</strong> → this is the signature S.</span></li>
+        <li><span class="step-num pink">2</span><span>Alice sends M + S to Bob.</span></li>
+        <li><span class="step-num pink">3</span><span><strong>Verification:</strong> Bob decrypts S using Alice's <strong>public key</strong> → gets H(M).</span></li>
+        <li><span class="step-num pink">4</span><span>Bob also hashes the received M → H'(M).</span></li>
+        <li><span class="step-num pink">5</span><span>If H(M) = H'(M), signature is valid → message is authentic and unaltered.</span></li>
+      </ul>
+      <div class="formula">Sign:   S = E(private_key, H(M))
+Verify: H(M) == D(public_key, S)</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Digital Signature Algorithms</div>
+      <table>
+        <tr><th>Algorithm</th><th>Based On</th><th>Notes</th></tr>
+        <tr><td>RSA Signature</td><td>Integer factorization</td><td>Most common, sign with private key</td></tr>
+        <tr><td>DSA (Digital Sig Algo)</td><td>Discrete logarithm</td><td>US govt standard, signing only</td></tr>
+        <tr><td>ECDSA</td><td>Elliptic curve DLP</td><td>Smaller, faster, used in Bitcoin/TLS</td></tr>
+        <tr><td>EdDSA (Ed25519)</td><td>Edwards curve</td><td>Modern, very fast and secure</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">DSS — Digital Signature Standard</div>
+      <p>DSS is the US government standard (FIPS 186) specifying how digital signatures should be generated and verified. It approves three algorithms: <strong>DSA, RSA, and ECDSA</strong>. It always uses a hash function (SHA family) before signing.</p>
+      <div class="key-box">
+        <div class="key-box-title">DSS Process</div>
+        <div class="kv-row"><span class="kv-label">Step 1</span><span class="kv-val">Hash message using SHA-256/SHA-3</span></div>
+        <div class="kv-row"><span class="kv-label">Step 2</span><span class="kv-val">Sign the hash using DSA/RSA/ECDSA with private key</span></div>
+        <div class="kv-row"><span class="kv-label">Step 3</span><span class="kv-val">Transmit message + signature</span></div>
+        <div class="kv-row"><span class="kv-label">Step 4</span><span class="kv-val">Receiver hashes message, decrypts signature, compares</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Authentication Protocols using Digital Signatures</div>
+      <p>Digital signatures are embedded in many protocols:</p>
+      <div class="tag-row">
+        <span class="tag">TLS/HTTPS (server cert auth)</span>
+        <span class="tag">SSH (key-based login)</span>
+        <span class="tag">PGP/GPG (email signing)</span>
+        <span class="tag">Code signing</span>
+        <span class="tag">JWT tokens</span>
+        <span class="tag">Blockchain</span>
+      </div>
+    </div>
+
+    <div class="exam-tip"><strong>Exam tip:</strong> Signing = private key + hash. Verification = public key. Know why hash is used (efficiency — only hash is signed, not full message). Know DSS approves DSA, RSA, ECDSA. Non-repudiation = only private key owner could have signed.</div>
+    <button class="ask-btn" onclick="sendPrompt('Give me exam questions on digital signatures and DSS for Unit 3')">Practice questions ↗</button>
+    <button class="ask-btn" onclick="sendPrompt('What is the difference between DSA, RSA signatures, and ECDSA? Compare them for exams')">Compare algorithms ↗</button>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Summary -->
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 2rem;">
+    <div style="font-size: 15px; font-weight: 500; margin-bottom: 1rem;">Quick revision map</div>
+    <table>
+      <tr><th>Topic</th><th>Security based on</th><th>Key thing to remember</th></tr>
+      <tr><td>RSA</td><td>Integer factorization</td><td>Key gen → e,d,n. Encrypt: M^e mod n</td></tr>
+      <tr><td>Diffie-Hellman</td><td>Discrete log</td><td>Shared = g^ab mod p. Vulnerable to MITM</td></tr>
+      <tr><td>ECC</td><td>Elliptic curve DLP</td><td>Smaller keys, same security as RSA</td></tr>
+      <tr><td>Hash/Digest</td><td>One-way function</td><td>SHA-256, 3 resistance properties</td></tr>
+      <tr><td>Kerberos</td><td>Symmetric crypto</td><td>TGT → Service Ticket → Access</td></tr>
+      <tr><td>X.509</td><td>CA signatures</td><td>Cert = identity + public key + CA signature</td></tr>
+      <tr><td>Digital Sig</td><td>Asymmetric crypto</td><td>Sign = private key, Verify = public key</td></tr>
+    </table>
+    <button class="ask-btn" style="margin-top: 1rem;" onclick="sendPrompt('Give me a 20-question Unit 3 Public Key Cryptography mock exam test')">Full mock test ↗</button>
+    <button class="ask-btn" onclick="sendPrompt('Which topics in Unit 3 are most important for exams and what are common tricky questions?')">High priority topics ↗</button>
+  </div>
+</div>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit VI – Cyber Forensics & Hacking | Study Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1117;
+    --bg2: #161820;
+    --bg3: #1e2130;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #e8eaf0;
+    --text2: #9aa0b8;
+    --text3: #5c627a;
+    --radius: 10px;
+    --radius-sm: 7px;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── Sidebar ── */
+  #sidebar {
+    width: 230px;
+    min-width: 230px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #sidebar-header {
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  #sidebar-header .unit-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  #sidebar-header .unit-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  #chapter-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  .ch-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 10px;
+    margin-bottom: 2px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .ch-btn:hover { background: rgba(255,255,255,0.04); }
+  .ch-btn.active { background: var(--active-bg); border-color: var(--active-border); }
+  .ch-btn .ch-icon { font-size: 17px; line-height: 1; flex-shrink: 0; }
+  .ch-btn .ch-label { font-size: 12px; font-weight: 500; color: var(--active-color, var(--text)); line-height: 1.3; }
+  .ch-btn.active .ch-label { color: var(--active-color); }
+
+  #sidebar-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  /* ── Main ── */
+  #main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #chapter-header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 28px 0;
+    flex-shrink: 0;
+  }
+
+  .ch-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .ch-icon-box {
+    width: 42px; height: 42px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ch-meta { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin-bottom: 2px; }
+  .ch-name { font-size: 20px; font-weight: 600; color: var(--text); }
+
+  .tab-bar { display: flex; gap: 2px; }
+  .tab-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 0;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  #content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px 40px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  /* ── Content blocks ── */
+  .section { max-width: 800px; display: flex; flex-direction: column; gap: 16px; }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card.accent-left { border-left: 3px solid var(--accent); }
+  .card.accent-bg { background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .card.exam-card { border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 10%, var(--bg2)); }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .card p { font-size: 14px; color: var(--text); line-height: 1.75; }
+  .card .muted { color: var(--text2); font-size: 13px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+
+  .kp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .kp-card .kp-term { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+  .kp-card .kp-desc { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+  .step-list { display: flex; flex-direction: column; gap: 6px; }
+  .step-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .step-num {
+    min-width: 22px; height: 22px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 13px; color: var(--text); line-height: 1.55; }
+
+  .bullet-list { display: flex; flex-direction: column; gap: 6px; }
+  .bullet-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .bullet-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 5px; flex-shrink: 0; }
+  .bullet-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .bullet-desc { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+  .law-table {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .law-row { display: flex; border-bottom: 1px solid var(--border); }
+  .law-row:last-child { border-bottom: none; }
+  .law-sec {
+    padding: 10px 14px;
+    min-width: 170px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg3));
+    border-right: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    display: flex; align-items: center;
+  }
+  .law-desc { padding: 10px 14px; flex: 1; font-size: 12px; color: var(--text2); line-height: 1.5; display: flex; align-items: center; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 5px 12px;
+    background: var(--bg2);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: 100px;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+  }
+
+  .domain-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .domain-header { padding: 10px 14px; background: color-mix(in srgb, var(--accent) 12%, var(--bg3)); border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--accent); }
+  .domain-items { padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .domain-item { font-size: 12px; color: var(--text2); display: flex; gap: 6px; }
+  .domain-item::before { content: "→"; color: var(--accent); flex-shrink: 0; }
+
+  .pill-list { display: flex; flex-direction: column; gap: 6px; }
+  .pill-item { padding: 10px 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; color: var(--text2); display: flex; gap: 8px; align-items: flex-start; }
+  .pill-check { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .cat-card { padding: 12px 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .cat-title { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+  .cat-item { font-size: 12px; color: var(--text2); padding: 2px 0; display: flex; gap: 6px; }
+  .cat-item::before { content: "→"; color: var(--accent); flex-shrink: 0; }
+
+  .inst-item { display: flex; gap: 10px; padding: 10px 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+
+  .def-box { padding: 14px 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; color: var(--text); line-height: 1.7; }
+
+  .hidden { display: none; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div id="sidebar-header">
+    <div class="unit-label">Unit VI</div>
+    <div class="unit-title">Cyber Forensics &amp; Hacking</div>
+  </div>
+  <div id="chapter-list"></div>
+  <div id="sidebar-footer">11 topics · Exam ready</div>
+</div>
+
+<div id="main">
+  <div id="chapter-header">
+    <div class="ch-title-row">
+      <div class="ch-icon-box" id="hdr-icon-box">
+        <span id="hdr-icon"></span>
+      </div>
+      <div>
+        <div class="ch-meta" id="hdr-meta"></div>
+        <div class="ch-name" id="hdr-name"></div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('overview',this)">Overview</button>
+      <button class="tab-btn" onclick="switchTab('details',this)">Details</button>
+      <button class="tab-btn" onclick="switchTab('examtips',this)">Exam Tips</button>
+    </div>
+  </div>
+  <div id="content-area"></div>
+</div>
+
+<script>
+const chapters = [
+  {
+    id:1, title:"Intro to Cyber Forensics", icon:"🔍", accent:"#4a9eff",
+    content:{
+      definition:"Cyber Forensics (also called Digital Forensics) is the process of collecting, preserving, analyzing, and presenting digital evidence from computers, networks, and other digital devices in a legally acceptable manner.",
+      why:"When a cybercrime happens — like hacking, fraud, or data theft — law enforcement needs proof. Cyber forensics is the science of finding that proof from digital systems.",
+      keyPoints:[
+        {term:"Evidence Collection",desc:"Gathering data from digital sources (hard drives, logs, emails, cloud storage) without altering it."},
+        {term:"Chain of Custody",desc:"A documented record showing who handled the evidence, when, and how — ensuring the evidence is not tampered with."},
+        {term:"Forensic Analysis",desc:"Examining collected data to reconstruct what happened — who did what, when, and how."},
+        {term:"Reporting",desc:"Presenting findings in a clear format usable in court or investigations."}
+      ],
+      process:["Identification – Recognize potential digital evidence sources","Preservation – Protect evidence from modification (disk imaging)","Analysis – Study the evidence using forensic tools","Documentation – Record every finding with timestamps","Presentation – Present findings in legal/court settings"],
+      examTip:"Remember the 4 stages: Collect → Preserve → Analyze → Present. Examiners must never alter original evidence — they always work on copies (disk images).",
+      realWorld:"A company suspects an employee leaked confidential data. Cyber forensics experts clone the employee's hard drive, analyze deleted files, browser history, USB usage logs, and email records to find the leak."
+    }
+  },
+  {
+    id:2, title:"PII – Personal Info", icon:"🪪", accent:"#3fcf8e",
+    content:{
+      definition:"Personally Identifiable Information (PII) is any information that can be used to identify a specific individual, either alone or combined with other data.",
+      why:"PII is what hackers, identity thieves, and corporations treasure most. Understanding PII helps us know what to protect and why.",
+      keyPoints:[
+        {term:"Direct PII",desc:"Information that directly identifies a person without needing anything else."},
+        {term:"Indirect PII",desc:"Information that, when combined with other data, can identify a person."},
+        {term:"Sensitive PII",desc:"PII whose disclosure could cause significant harm — financial, physical, or reputational."},
+        {term:"Non-Sensitive PII",desc:"PII that is publicly available and causes less harm if exposed (e.g., name, employer)."}
+      ],
+      process:["PII is collected by websites, banks, hospitals, government bodies","It can be stolen through data breaches or phishing attacks","Once stolen, it is sold on dark web markets","Used for identity theft, fraud, blackmail"],
+      piiExamples:{
+        "Direct PII":["Full Name (John Smith)","Social Security / Aadhaar Number","Passport Number","Biometric data (fingerprint, retina)","Email address","Phone number"],
+        "Indirect PII":["Date of Birth alone","ZIP/PIN code alone","Gender alone","Employer name alone","IP Address (in context)"],
+        "Sensitive PII":["Medical / health records","Financial account numbers","Criminal records","Sexual orientation","Biometric data"]
+      },
+      examTip:"Key distinction: Direct PII identifies alone; Indirect PII identifies only when combined. Aadhaar number = Direct PII. Date of birth alone = Indirect PII.",
+      realWorld:"The 2023 AIIMS Delhi breach exposed PII of crores of patients — names, Aadhaar, health records — which could be sold to insurance fraudsters or used for blackmail."
+    }
+  },
+  {
+    id:3, title:"Cyber Stalking", icon:"👁️", accent:"#ff6b6b",
+    content:{
+      definition:"Cyber Stalking is the use of the internet, email, social media, or other electronic means to stalk, harass, or threaten an individual repeatedly, causing fear or distress.",
+      why:"Unlike physical stalking, cyber stalking crosses geographical boundaries. A stalker in one country can terrorize someone across the world. It is a serious criminal offense.",
+      keyPoints:[
+        {term:"Harassment",desc:"Repeatedly sending threatening, offensive, or unwanted messages to the victim."},
+        {term:"Monitoring",desc:"Tracking someone's online activity, location check-ins, or social media posts without consent."},
+        {term:"Impersonation",desc:"Creating fake profiles pretending to be the victim or someone the victim trusts."},
+        {term:"Doxing",desc:"Researching and publicly publishing private information about a victim to invite further harassment."},
+        {term:"Cyberbullying",desc:"A form of cyber stalking targeting minors — repeated online harassment, humiliation, or threats."}
+      ],
+      process:["Stalker identifies target (often ex-partner, colleague, or celebrity)","Monitors victim's social media, location tags, public posts","Sends repeated threatening or harassing messages","May escalate to physical stalking or real-world harm"],
+      examples:["Sending hundreds of messages a day despite being blocked","Joining every online community the victim participates in","Posting victim's home address with incitement to harm","Installing spyware / keyloggers on victim's device","Creating fake profiles to send friend requests"],
+      examTip:"Cyber stalking ≠ one incident. The KEY word is 'repeated' — a single threatening message is not stalking. IT Act 2000 Section 67 and IPC Section 354D cover cyber stalking in India.",
+      realWorld:"A woman ends a relationship. Her ex creates 20 fake Instagram accounts to follow her, posts her address publicly, tracks her location via old shared Google account, and sends threatening emails daily — this is cyber stalking."
+    }
+  },
+  {
+    id:4, title:"Cybercrime", icon:"⚠️", accent:"#b47fff",
+    content:{
+      definition:"Cybercrime refers to any criminal activity that involves a computer, network, or internet as a tool, target, or both.",
+      why:"Cybercrime costs the global economy trillions annually. Understanding its categories helps in prevention, detection, and law enforcement.",
+      keyPoints:[
+        {term:"Computer as Target",desc:"The computer itself is the victim — hacking, DDoS attacks, malware infection."},
+        {term:"Computer as Tool",desc:"The computer is used to commit crime — online fraud, phishing, cyberstalking."},
+        {term:"Computer as Incidental",desc:"Computer contains evidence of traditional crime — storing drug trade records digitally."}
+      ],
+      process:["Attacker identifies target systems or individuals","Gains access through phishing, malware, or exploitation","Commits the crime (fraud, theft, sabotage, harassment)","Attempts to cover tracks and avoid detection"],
+      categories:[
+        {cat:"Financial Crimes",examples:["Phishing — fake emails to steal credentials","Online banking fraud","Credit card cloning","Cryptocurrency scams"]},
+        {cat:"Hacking",examples:["Unauthorized system access","Data breaches","Password cracking","SQL injection"]},
+        {cat:"Identity Theft",examples:["Using stolen PII to impersonate someone","Creating fake ID documents","Taking loans in victim's name"]},
+        {cat:"Malware Attacks",examples:["Viruses — self-replicating programs","Ransomware — encrypts files, demands payment","Trojans — disguised malicious software","Spyware — secretly monitors activity"]},
+        {cat:"Social Crimes",examples:["Cyber stalking","Cyberbullying","Child pornography","Online defamation"]},
+        {cat:"Cyber Terrorism",examples:["Attacking critical infrastructure (power grids, water)","Coordinated attacks on government systems"]}
+      ],
+      examTip:"Key Indian laws: IT Act 2000 (amended 2008). Section 43 (unauthorized access), Section 66 (hacking), Section 67 (obscene content), Section 69 (government interception powers).",
+      realWorld:"The 2016 Bangladesh Bank heist: Hackers used SWIFT banking malware to steal $81 million by manipulating interbank transfer instructions — cybercrime targeting financial infrastructure."
+    }
+  },
+  {
+    id:5, title:"PII Confidentiality Safeguards", icon:"🛡️", accent:"#ffa94d",
+    content:{
+      definition:"PII Confidentiality Safeguards are technical, administrative, and physical measures implemented to protect personally identifiable information from unauthorized access, disclosure, or misuse.",
+      why:"Once PII is leaked, it cannot be 'unleaked'. Proactive safeguards prevent the enormous personal, financial, and legal damage that follows a PII breach.",
+      keyPoints:[
+        {term:"Technical Safeguards",desc:"Technology-based controls — encryption, access controls, firewalls, intrusion detection."},
+        {term:"Administrative Safeguards",desc:"Policies and procedures — privacy policies, employee training, data classification, incident response plans."},
+        {term:"Physical Safeguards",desc:"Physical controls — locked server rooms, CCTV, secure document disposal (shredding), restricted access badges."},
+        {term:"Data Minimization",desc:"Collect only the PII that is absolutely necessary for the purpose — less data = less risk."},
+        {term:"Data Masking",desc:"Replacing real PII with fake but realistic-looking data for testing / development environments."}
+      ],
+      process:["Classify data by sensitivity level (public, internal, confidential, restricted)","Apply appropriate technical controls per classification","Enforce administrative policies and train staff","Monitor access logs and conduct regular audits","Delete PII when retention period expires"],
+      measures:[
+        {type:"Encryption",detail:"Convert PII into unreadable ciphertext. AES-256 for stored data; TLS/SSL for data in transit."},
+        {type:"Access Control (RBAC)",detail:"Role-Based Access Control — only authorized personnel can access PII. Principle of Least Privilege."},
+        {type:"Anonymization",detail:"Remove all identifying information so data cannot be linked back to an individual."},
+        {type:"Pseudonymization",detail:"Replace identifying info with pseudonyms — data can be re-identified with a key (GDPR recommended)."},
+        {type:"Audit Logs",detail:"Record every access to PII — who accessed what, when, from where — for accountability."},
+        {type:"Data Retention Limits",detail:"Delete PII after it is no longer needed. Holding old data = unnecessary risk."},
+        {type:"Two-Factor Authentication",detail:"Require a second verification step (OTP, biometric) to access PII-containing systems."},
+        {type:"Employee Training",detail:"Regular security awareness training — 90% of breaches involve human error."}
+      ],
+      examTip:"Three pillars: Technical + Administrative + Physical safeguards. Data Minimization and Encryption are the most-tested specific measures. Pseudonymization is GDPR-compliant; anonymization is not reversible.",
+      realWorld:"GDPR (EU) mandates that companies handling EU citizens' data must implement all three types of safeguards or face fines up to 4% of global annual revenue."
+    }
+  },
+  {
+    id:6, title:"Indian Info Protection Laws", icon:"⚖️", accent:"#ffe066",
+    content:{
+      definition:"India has established a legal framework to protect information, regulate data handling, and punish cybercrime — primarily through the IT Act 2000 and its 2008 amendments, and the DPDP Act 2023.",
+      why:"Without legal protection, there is no deterrent against PII theft and misuse. These laws define rights, responsibilities, and punishments for violators.",
+      keyPoints:[
+        {term:"IT Act 2000",desc:"India's primary legislation governing cybercrimes, digital signatures, and data protection."},
+        {term:"IT Amendment Act 2008",desc:"Strengthened the IT Act — added cybercrime provisions, introduced Sections 66A-F, 43A."},
+        {term:"DPDP Act 2023",desc:"Digital Personal Data Protection Act — India's comprehensive personal data protection law, similar to GDPR."},
+        {term:"IPC Sections",desc:"Traditional criminal law sections applied to cybercrimes — cheating (420), defamation (499), stalking (354D)."}
+      ],
+      process:["Victim reports cybercrime to local police or cybercrime.gov.in","Police file FIR under relevant IT Act / IPC sections","CERT-In coordinates technical response to incidents","Investigation by Cyber Crime Investigation Cell","Trial and sentencing under relevant law"],
+      laws:[
+        {section:"IT Act Sec 43",coverage:"Unauthorized access to computers, data theft, hacking — Compensation up to ₹1 crore"},
+        {section:"IT Act Sec 66",coverage:"Computer-related offences (hacking) — Imprisonment up to 3 years or fine up to ₹5 lakh"},
+        {section:"IT Act Sec 66C",coverage:"Identity theft — using someone else's digital signature/password — 3 years imprisonment"},
+        {section:"IT Act Sec 66D",coverage:"Cheating by personation using computers — 3 years imprisonment"},
+        {section:"IT Act Sec 66E",coverage:"Violation of privacy (capturing/publishing private images without consent) — 3 years or ₹2 lakh fine"},
+        {section:"IT Act Sec 66F",coverage:"Cyber terrorism — attacking critical infrastructure — Life imprisonment"},
+        {section:"IT Act Sec 67",coverage:"Publishing obscene material electronically — 3-5 years, ₹5-10 lakh fine"},
+        {section:"IT Act Sec 69",coverage:"Government power to intercept/monitor information in national interest"},
+        {section:"IT Act Sec 43A",coverage:"Companies must implement 'reasonable security practices' for PII. Liable for compensation if negligent."},
+        {section:"DPDP Act 2023",coverage:"Data Fiduciaries must protect personal data, get consent, enable right to erasure, notify breaches within 72 hours"},
+        {section:"IPC Sec 354D",coverage:"Stalking (including cyber stalking) — 1-3 years imprisonment"},
+        {section:"IPC Sec 420",coverage:"Cheating and dishonestly inducing delivery of property (used for online fraud)"}
+      ],
+      examTip:"Most important sections: 43A (company liability for PII), 66C (identity theft), 66E (privacy violation), 66F (cyber terrorism = life imprisonment), 354D IPC (stalking). DPDP Act 2023 is the newest — know its key provisions.",
+      realWorld:"In 2022, Telangana police used IT Act Section 66 to arrest hackers who breached a state government database exposing 50,000 citizens' PII. Under Section 43A, the department faced compensation liability."
+    }
+  },
+  {
+    id:7, title:"Hacking Fundamentals", icon:"💻", accent:"#51cf66",
+    content:{
+      definition:"Hacking is the process of exploiting vulnerabilities in a computer system or network to gain unauthorized access or achieve unintended outcomes. Hackers may be malicious (black hat), ethical (white hat), or somewhere in between (grey hat).",
+      why:"Understanding how hacking works is the first step to defending against it. Ethical hackers (penetration testers) use the same techniques as criminals — but with permission and a legal contract.",
+      keyPoints:[
+        {term:"Black Hat Hacker",desc:"Malicious hacker who breaks into systems illegally for personal gain, damage, or espionage."},
+        {term:"White Hat Hacker",desc:"Ethical hacker who tests systems with permission to find and fix vulnerabilities."},
+        {term:"Grey Hat Hacker",desc:"Hacks without permission but without malicious intent — often discloses vulnerabilities afterward."},
+        {term:"Script Kiddie",desc:"Unskilled attacker who uses pre-made tools/scripts without understanding how they work."},
+        {term:"Hacktivism",desc:"Hacking for political or social causes (e.g., Anonymous attacks on government sites)."}
+      ],
+      phases:[
+        {phase:"1. Reconnaissance",detail:"Information gathering — passive (Google, WHOIS, social media) and active (port scanning, ping sweeps). Goal: understand the target."},
+        {phase:"2. Scanning",detail:"Identify open ports, services, and OS using tools like Nmap. Find potential entry points."},
+        {phase:"3. Gaining Access",detail:"Exploit identified vulnerabilities — SQL injection, buffer overflow, password cracking, social engineering."},
+        {phase:"4. Maintaining Access",detail:"Install backdoors, rootkits, or Trojans to keep persistent access without being noticed."},
+        {phase:"5. Clearing Tracks",detail:"Delete logs, hide malware, cover evidence to avoid detection and forensic analysis."}
+      ],
+      techniques:["Phishing — trick users into revealing credentials","SQL Injection — inject malicious SQL into web forms","Buffer Overflow — overflow memory to execute arbitrary code","Man-in-the-Middle — intercept communications between two parties","Brute Force — try all possible passwords systematically","Social Engineering — manipulate humans rather than machines"],
+      examTip:"The 5 hacking phases are critical: Recon → Scanning → Gaining Access → Maintaining Access → Clearing Tracks. Also know hacker types — black/white/grey hat. Ethical hacking always requires written authorization.",
+      realWorld:"A bank hires ethical hackers (pen testers). They use Nmap to find open ports, discover an unpatched Apache server, exploit a known CVE to gain access, and report the vulnerability — all legally with a written scope agreement."
+    }
+  },
+  {
+    id:8, title:"Remote & VoIP Hacking", icon:"📡", accent:"#74c0fc",
+    content:{
+      definition:"Remote Connectivity Hacking targets remote access technologies (VPN, RDP, SSH, Telnet) to gain unauthorized control of systems. VoIP Hacking targets Voice over Internet Protocol systems to eavesdrop, hijack, or disrupt communications.",
+      why:"With remote work and internet-based calling becoming universal, these attack surfaces have expanded enormously. A hacked VPN = full corporate network access. A hacked VoIP = eavesdropped calls, toll fraud, denial of service.",
+      keyPoints:[
+        {term:"RDP (Port 3389)",desc:"Microsoft's Remote Desktop Protocol to remotely control a Windows computer. Major attack target."},
+        {term:"VPN",desc:"Encrypted tunnel for secure remote access. Vulnerable if using weak credentials or outdated protocols."},
+        {term:"SSH (Port 22)",desc:"Encrypted remote terminal access. Vulnerable to brute force if using weak passwords."},
+        {term:"Telnet (Port 23)",desc:"Old unencrypted remote access protocol — transmits everything in plaintext. Never use it."},
+        {term:"VoIP / SIP",desc:"Technology for voice calls over internet. Uses SIP/H.323 protocols. Vulnerable to eavesdropping."}
+      ],
+      process:["Attacker scans internet for exposed RDP/SSH/VPN ports","Brute-forces or uses leaked credentials to authenticate","Gains foothold inside corporate network","Installs ransomware or exfiltrates data","Covers tracks by deleting event logs"],
+      attacks:[
+        {attack:"RDP Brute Force",detail:"Systematically trying passwords on exposed port 3389. Responsible for many ransomware infections."},
+        {attack:"BlueKeep (CVE-2019-0708)",detail:"Critical RDP vulnerability allowing remote code execution without authentication — 'wormable'."},
+        {attack:"VPN Credential Stuffing",detail:"Using leaked username/password lists to try logging into corporate VPNs."},
+        {attack:"SSH Brute Force",detail:"Automated tools try thousands of passwords per minute on open SSH (port 22)."},
+        {attack:"VoIP Eavesdropping",detail:"Intercepting unencrypted VoIP packets to listen to conversations. Wireshark can reconstruct audio from packets."},
+        {attack:"Toll Fraud / SPIT",detail:"Hijacking a VoIP account to make expensive international calls billed to the victim."},
+        {attack:"Vishing",detail:"Voice phishing — using VoIP to make spoofed calls pretending to be banks, government, or support."},
+        {attack:"Registration Hijacking",detail:"Attacker re-registers victim's SIP extension to their own device to receive all calls."}
+      ],
+      countermeasures:["Disable Telnet — use SSH instead","Change RDP to non-standard port, enable NLA (Network Level Authentication)","Use MFA on all VPN and RDP access","Implement VoIP encryption (SRTP — Secure Real-time Transport Protocol)","Use SIP TLS for signaling encryption","Deploy IDS/IPS monitoring for VoIP traffic anomalies","Implement strong password policies + account lockout after failed attempts","Keep RDP, SSH, VPN software fully patched"],
+      examTip:"Key protocols: RDP (port 3389), SSH (port 22), Telnet (port 23 — insecure), SIP (VoIP signaling), SRTP (encrypted VoIP audio). Most common VoIP attacks: Eavesdropping, Toll Fraud, Vishing. Countermeasure: SRTP encryption.",
+      realWorld:"2021 Colonial Pipeline attack began with a compromised VPN credential. Hackers accessed the network via a legacy VPN account with no MFA — causing fuel shortages across US East Coast."
+    }
+  },
+  {
+    id:9, title:"Wireless Hacking", icon:"📶", accent:"#cc5de8",
+    content:{
+      definition:"Wireless Hacking involves attacking Wi-Fi networks, Bluetooth connections, or other wireless communication channels to intercept data, gain unauthorized network access, or disrupt services.",
+      why:"Wireless signals travel through walls and beyond building boundaries — anyone within range can attempt to intercept or join your network. Weak Wi-Fi security = free pass into your entire network.",
+      keyPoints:[
+        {term:"WEP",desc:"Old Wi-Fi encryption — completely broken. Can be cracked in minutes. Never use."},
+        {term:"WPA / WPA2",desc:"WPA is outdated; WPA2 uses AES encryption. Secure with strong passphrase. KRACK is a known WPA2 vulnerability."},
+        {term:"WPA3",desc:"Latest standard with stronger encryption and protection against offline brute force. Recommended."},
+        {term:"SSID",desc:"The Wi-Fi network name. Hiding SSID provides no real security — tools like Wireshark reveal hidden SSIDs."},
+        {term:"War Driving",desc:"Driving around with a laptop/antenna to discover and map Wi-Fi networks — reconnaissance technique."}
+      ],
+      process:["Attacker scans area for Wi-Fi networks using tools like Kismet","Identifies network encryption type (WEP/WPA/WPA2)","Executes appropriate attack (cracking WEP, capturing WPA handshake)","Decrypts passphrase and joins network","Conducts man-in-the-middle or data exfiltration"],
+      attacks:[
+        {attack:"WEP Cracking",detail:"WEP uses RC4 cipher with weak IVs. Tools like Aircrack-ng can crack it in minutes by collecting enough packets."},
+        {attack:"WPA/WPA2 Dictionary Attack",detail:"Capture the 4-way WPA handshake, then run a dictionary/brute force attack offline with Hashcat or Aircrack-ng."},
+        {attack:"Evil Twin Attack",detail:"Create a fake Wi-Fi hotspot with the same SSID as a legitimate network. Victims connect to the fake AP — MITM enabled."},
+        {attack:"Deauthentication Attack",detail:"Send forged deauth packets to disconnect users from legitimate Wi-Fi, forcing reconnect — captures the WPA handshake."},
+        {attack:"KRACK (Key Reinstallation Attack)",detail:"Attacks WPA2 by manipulating and replaying the cryptographic handshake. Discovered 2017."},
+        {attack:"Rogue Access Point",detail:"Attacker physically plants an unauthorized AP inside a network to create a backdoor."},
+        {attack:"Bluesnarfing",detail:"Unauthorized access to a Bluetooth device's data (contacts, messages) by exploiting Bluetooth pairing."},
+        {attack:"Bluejacking",detail:"Sending unsolicited messages to Bluetooth-enabled devices — annoying but not destructive."}
+      ],
+      countermeasures:["Use WPA3 or at minimum WPA2 with AES — never WEP","Use strong, long Wi-Fi passphrases (20+ characters)","Disable WPS (Wi-Fi Protected Setup) — has PIN brute force vulnerability","Separate guest networks from corporate networks (segmentation)","Use WPA2-Enterprise with RADIUS server for corporate environments","Monitor for rogue APs using wireless intrusion detection systems","Keep router firmware updated","Use VPN even on trusted Wi-Fi for extra encryption layer"],
+      examTip:"Wi-Fi security order: WEP (worst) < WPA < WPA2 < WPA3 (best). Evil Twin and Deauth attacks are very commonly tested. KRACK attacks WPA2 handshake. Bluesnarfing = unauthorized Bluetooth data theft.",
+      realWorld:"At a café, an attacker creates a fake 'CaféFreeWiFi' network. Customers connect, their traffic flows through attacker's laptop, banking credentials captured via MITM — classic Evil Twin attack."
+    }
+  },
+  {
+    id:10, title:"Mobile Hacking", icon:"📱", accent:"#ff9f43",
+    content:{
+      definition:"Mobile Hacking involves attacking smartphones and tablets to gain unauthorized access, steal data, install malware, track location, intercept communications, or compromise device functionality.",
+      why:"Mobile phones contain more sensitive personal data than any other device — banking apps, photos, location history, all passwords, emails. They are the highest-value target for hackers today.",
+      keyPoints:[
+        {term:"Android Security",desc:"Open-source OS. More attack surface due to side-loading (installing APKs outside Play Store) and fragmented updates."},
+        {term:"iOS Security",desc:"Closed ecosystem. Stricter app review. Jailbreaking removes security protections."},
+        {term:"Jailbreaking / Rooting",desc:"Removing manufacturer restrictions — gaining admin/root access. Bypasses security controls, increasing attack surface."},
+        {term:"SIM Swapping",desc:"Social engineering a telecom operator to transfer victim's phone number to attacker's SIM — takes over SMS-based 2FA."},
+        {term:"Juice Jacking",desc:"Malware-loaded USB charging station installs malware when you charge your phone in public."}
+      ],
+      process:["Attacker selects attack vector (malicious app, smishing, SIM swap)","Tricks or forces victim device into executing malicious code or surrendering credentials","Gains persistent access via malware or account takeover","Exfiltrates data (contacts, photos, banking credentials, OTPs)","Covers tracks — deletes app or hides malware"],
+      attacks:[
+        {attack:"Malicious Apps",detail:"Apps disguised as games or utilities containing spyware, ransomware, or data stealers. Often side-loaded APKs."},
+        {attack:"SMS Phishing (Smishing)",detail:"Text messages with malicious links pretending to be banks, delivery services, or govt — tricks user into revealing credentials."},
+        {attack:"SS7 Attack",detail:"Exploiting vulnerabilities in SS7 (telecom signaling protocol) to intercept SMS, track location, and redirect calls."},
+        {attack:"SIM Swapping",detail:"Social engineering a telecom operator to transfer victim's phone number to attacker's SIM — bypasses all SMS 2FA."},
+        {attack:"Man-in-the-Mobile (MitMo)",detail:"Malware on mobile intercepts SMS OTPs used for 2FA — used to bypass banking two-factor authentication."},
+        {attack:"Juice Jacking",detail:"Malware-loaded USB charging station installs malware or steals data when phone is connected in public."},
+        {attack:"Fake Base Stations (IMSI Catchers)",detail:"Devices (Stingrays) that impersonate cell towers to intercept calls and SMS messages."},
+        {attack:"Spyware / Stalkerware",detail:"Apps secretly installed on a device to track location, read messages, and record calls — often by abusive partners."}
+      ],
+      countermeasures:["Install apps only from official stores (Play Store / App Store)","Keep OS and apps updated — patches fix known vulnerabilities","Never root/jailbreak if security is a priority","Use authenticator apps for 2FA instead of SMS (resistant to SS7 / SIM swap)","Avoid public USB charging ports — use own charger or USB data blockers","Enable remote wipe (Find My iPhone / Find My Device)","Lock SIM with PIN — prevents SIM swapping","Deny unnecessary app permissions (mic, location, contacts)"],
+      examTip:"Key terms: Smishing (SMS phishing), SIM Swapping (social engineering telecom), SS7 Attack (telecom protocol flaw), Juice Jacking (malicious USB charging). Best countermeasure: Authenticator apps over SMS for 2FA.",
+      realWorld:"In 2019, Twitter CEO Jack Dorsey's account was hacked via SIM swapping — hackers convinced T-Mobile to transfer his number, took over his account via SMS 2FA codes in minutes."
+    }
+  },
+  {
+    id:11, title:"Countermeasures Summary", icon:"🔒", accent:"#20c997",
+    content:{
+      definition:"Countermeasures are security controls, practices, and technologies deployed to prevent, detect, or respond to cyber threats. Defense-in-Depth — multiple overlapping layers of security — is the gold standard approach.",
+      why:"No single countermeasure provides complete protection. Attackers only need to find one gap; defenders must protect everything. Layers ensure that if one control fails, others still protect the system.",
+      keyPoints:[
+        {term:"Prevention",desc:"Stop attacks before they succeed — firewalls, patching, strong passwords, encryption."},
+        {term:"Detection",desc:"Identify attacks in progress — IDS/IPS, SIEM, security monitoring, log analysis."},
+        {term:"Response",desc:"React to and contain attacks — Incident Response Plan, forensics, isolation of affected systems."},
+        {term:"Recovery",desc:"Restore normal operations — backups, disaster recovery plans, lessons learned."},
+        {term:"Defense-in-Depth",desc:"Multiple layered security controls so that if one fails, others still protect the system."}
+      ],
+      process:["Identify assets and classify by sensitivity","Apply prevention controls (firewall, patch management, MFA)","Deploy detection systems (IDS, SIEM, log monitoring)","Prepare and test Incident Response Plan","Maintain recovery capability (3-2-1 backups, DR plan)"],
+      byDomain:[
+        {domain:"Network Security",measures:["Firewall — blocks unauthorized traffic based on rules","IDS/IPS — detects and blocks suspicious network activity","VPN — encrypts all remote connections","Network segmentation — limits breach blast radius","DMZ — isolates public-facing servers"]},
+        {domain:"Endpoint Security",measures:["Antivirus/Anti-malware — detects known malicious software","EDR (Endpoint Detection & Response) — advanced threat detection","Full-disk encryption (BitLocker, FileVault)","Patch management — keep all software updated","Application whitelisting — only allow approved apps"]},
+        {domain:"Identity & Access",measures:["Multi-Factor Authentication (MFA) — most effective single control","Strong password policies + password managers","Privileged Access Management (PAM) — restrict admin access","Zero Trust — never trust, always verify","Role-Based Access Control (RBAC)"]},
+        {domain:"Data Protection",measures:["Encryption at rest and in transit (AES-256, TLS 1.3)","Data Loss Prevention (DLP) — prevents unauthorized data exfiltration","3-2-1 backup rule: 3 copies, 2 media types, 1 offsite","Data classification — label sensitivity levels","Secure deletion — overwrite, don't just delete"]},
+        {domain:"Human Layer",measures:["Security awareness training — phishing simulations","Clear Acceptable Use Policy (AUP)","Background checks for employees with sensitive data access","Incident reporting culture — encourage reporting","Social engineering awareness training"]}
+      ],
+      examTip:"Defense-in-Depth is the most important concept. MFA is the single most effective security control — enable it everywhere. The 3-2-1 backup rule prevents ransomware from being fatal. Zero Trust: never trust, always verify.",
+      realWorld:"A company with Defense-in-Depth: Attacker bypasses firewall via phishing → stopped by email filter → gets through email → MFA stops credential use → installs malware → EDR detects and quarantines → data encrypted anyway → exfiltration useless. Each layer catches what the previous missed."
+    }
+  }
+];
+
+let currentChapter = 0;
+let currentTab = "overview";
+
+function setAccent(color) {
+  document.documentElement.style.setProperty('--accent', color);
+}
+
+function buildSidebar() {
+  const list = document.getElementById('chapter-list');
+  chapters.forEach((ch, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'ch-btn' + (i === 0 ? ' active' : '');
+    btn.style.setProperty('--active-bg', ch.accent + '18');
+    btn.style.setProperty('--active-border', ch.accent + '44');
+    btn.style.setProperty('--active-color', ch.accent);
+    btn.innerHTML = `<span class="ch-icon">${ch.icon}</span><span class="ch-label">${ch.title}</span>`;
+    btn.onclick = () => loadChapter(i);
+    list.appendChild(btn);
+  });
+}
+
+function loadChapter(i) {
+  currentChapter = i;
+  const ch = chapters[i];
+  setAccent(ch.accent);
+  // Update sidebar
+  document.querySelectorAll('.ch-btn').forEach((b, j) => b.classList.toggle('active', j === i));
+  // Update header
+  document.getElementById('hdr-icon').textContent = ch.icon;
+  document.getElementById('hdr-icon-box').style.background = ch.accent + '22';
+  document.getElementById('hdr-meta').textContent = `Chapter ${ch.id} of ${chapters.length}`;
+  document.getElementById('hdr-name').textContent = ch.title;
+  // Render current tab
+  renderTab(currentTab);
+}
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTab(tab);
+}
+
+function renderTab(tab) {
+  const area = document.getElementById('content-area');
+  const ch = chapters[currentChapter];
+  const c = ch.content;
+  area.scrollTop = 0;
+  if (tab === 'overview') area.innerHTML = renderOverview(c, ch.accent);
+  else if (tab === 'details') area.innerHTML = renderDetails(c, ch.accent);
+  else area.innerHTML = renderExam(c, ch.accent, ch.id);
+}
+
+function card(content, extra='') { return `<div class="card ${extra}">${content}</div>`; }
+function sectionLabel(text) { return `<div class="section-label">${text}</div>`; }
+
+function renderOverview(c, accent) {
+  let html = '<div class="section">';
+  // Definition
+  html += card(`${sectionLabel('What is it?')}<p>${c.definition}</p>`);
+  // Why
+  html += card(`${sectionLabel('Why does this matter?')}<p class="muted">${c.why}</p>`, 'accent-left');
+  // Key Points
+  html += `<div>${sectionLabel('Key concepts')}<div class="grid-2">`;
+  c.keyPoints.forEach(kp => {
+    html += `<div class="kp-card"><div class="kp-term">${kp.term}</div><div class="kp-desc">${kp.desc}</div></div>`;
+  });
+  html += '</div></div>';
+  // Real World
+  if (c.realWorld) html += card(`${sectionLabel('Real-world example')}<p class="muted" style="font-style:italic">${c.realWorld}</p>`, 'accent-bg');
+  html += '</div>';
+  return html;
+}
+
+function renderDetails(c, accent) {
+  let html = '<div class="section">';
+
+  // Process / steps
+  if (c.process) {
+    html += `<div>${sectionLabel('How it works — step by step')}<div class="step-list">`;
+    c.process.forEach((s, i) => {
+      html += `<div class="step-item"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // Hacking phases
+  if (c.phases) {
+    html += `<div>${sectionLabel('Hacking phases')}<div class="bullet-list">`;
+    c.phases.forEach(p => {
+      html += `<div class="bullet-item"><div class="bullet-dot"></div><div><div class="bullet-title">${p.phase}</div><div class="bullet-desc">${p.detail}</div></div></div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // Attacks
+  if (c.attacks) {
+    html += `<div>${sectionLabel('Attack types')}<div class="bullet-list">`;
+    c.attacks.forEach(a => {
+      html += `<div class="bullet-item"><div class="bullet-dot"></div><div><div class="bullet-title">${a.attack}</div><div class="bullet-desc">${a.detail}</div></div></div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // Measures
+  if (c.measures) {
+    html += `<div>${sectionLabel('Safeguard measures')}<div class="bullet-list">`;
+    c.measures.forEach(m => {
+      html += `<div class="bullet-item"><div class="bullet-dot"></div><div><div class="bullet-title">${m.type}</div><div class="bullet-desc">${m.detail}</div></div></div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // Cybercrime categories
+  if (c.categories) {
+    html += `<div>${sectionLabel('Cybercrime categories')}<div class="cat-grid">`;
+    c.categories.forEach(cat => {
+      html += `<div class="cat-card"><div class="cat-title">${cat.cat}</div>`;
+      cat.examples.forEach(ex => { html += `<div class="cat-item">${ex}</div>`; });
+      html += '</div>';
+    });
+    html += '</div></div>';
+  }
+
+  // Law sections
+  if (c.laws) {
+    html += `<div>${sectionLabel('Indian law sections')}<div class="law-table">`;
+    c.laws.forEach(law => {
+      html += `<div class="law-row"><div class="law-sec">${law.section}</div><div class="law-desc">${law.coverage}</div></div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // PII Examples
+  if (c.piiExamples) {
+    html += `<div>${sectionLabel('PII examples')}<div class="grid-3">`;
+    Object.entries(c.piiExamples).forEach(([key, vals]) => {
+      html += `<div class="cat-card"><div class="cat-title">${key}</div>`;
+      vals.forEach(v => { html += `<div class="cat-item">${v}</div>`; });
+      html += '</div>';
+    });
+    html += '</div></div>';
+  }
+
+  // Techniques
+  if (c.techniques) {
+    html += `<div>${sectionLabel('Common hacking techniques')}<div class="grid-2">`;
+    c.techniques.forEach(t => {
+      html += `<div class="pill-item"><span class="pill-check">→</span>${t}</div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // Examples (cyber stalking)
+  if (c.examples) {
+    html += `<div>${sectionLabel('Examples')}<div class="bullet-list">`;
+    c.examples.forEach(ex => {
+      html += `<div class="pill-item"><span class="pill-check">•</span>${ex}</div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // Countermeasures list
+  if (c.countermeasures) {
+    html += `<div>${sectionLabel('Countermeasures')}<div class="grid-2">`;
+    c.countermeasures.forEach(cm => {
+      html += `<div class="pill-item"><span class="pill-check">✓</span>${cm}</div>`;
+    });
+    html += '</div></div>';
+  }
+
+  // By domain
+  if (c.byDomain) {
+    html += `<div>${sectionLabel('Countermeasures by domain')}`;
+    c.byDomain.forEach(d => {
+      html += `<div class="domain-block"><div class="domain-header">${d.domain}</div><div class="domain-items">`;
+      d.measures.forEach(m => { html += `<div class="domain-item">${m}</div>`; });
+      html += '</div></div>';
+    });
+    html += '</div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
+function renderExam(c, accent, id) {
+  let html = '<div class="section">';
+
+  // Exam tip
+  html += card(`${sectionLabel('Exam tip')}<p>${c.examTip}</p>`, 'exam-card');
+
+  // Key terms tags
+  html += `<div>${sectionLabel('Key terms to memorize')}<div class="tag-cloud">`;
+  c.keyPoints.forEach(kp => { html += `<div class="tag">${kp.term}</div>`; });
+  html += '</div></div>';
+
+  // Definitions
+  html += `<div>${sectionLabel('Definitions — write these in your exam')}`;
+  c.keyPoints.forEach(kp => {
+    html += `<div class="bullet-item" style="margin-bottom:6px"><div class="bullet-dot"></div><div><div class="bullet-title">${kp.term}</div><div class="bullet-desc">${kp.desc}</div></div></div>`;
+  });
+  html += '</div>';
+
+  // 1-mark definition
+  html += `<div>${sectionLabel('1-mark definition answer')}<div class="def-box">${c.definition}</div></div>`;
+
+  // Memory hook
+  if (c.realWorld) {
+    html += `<div>${sectionLabel('Memory hook (real case)')}<div class="def-box" style="font-style:italic;color:var(--text2)">${c.realWorld}</div></div>`;
+  }
+
+  html += '</div>';
+  return html;
+}
+
+// Init
+buildSidebar();
+loadChapter(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unit IV — Network Security: Complete Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0e0d;
+    --bg2: #1a1917;
+    --bg3: #252320;
+    --bg4: #2e2b28;
+    --border: #3a3733;
+    --text: #e8e3dc;
+    --text2: #b8b2a8;
+    --text3: #7a746c;
+    --accent1: #e07b39;
+    --accent2: #4fa8d5;
+    --accent3: #6dba7e;
+    --accent4: #c97bb8;
+    --accent5: #e8c84a;
+    --accent6: #e05f5f;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Playfair Display', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.8;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: 300px;
+    min-width: 300px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    padding: 0 0 2rem;
+    flex-shrink: 0;
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-track { background: transparent; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .sidebar-header {
+    padding: 1.5rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg2);
+    z-index: 10;
+  }
+  .sidebar-header h1 {
+    font-family: var(--display);
+    font-size: 1rem;
+    color: var(--accent1);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+  .sidebar-header p {
+    font-size: 0.72rem;
+    color: var(--text3);
+    margin-top: 0.3rem;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-section { padding: 1rem 0 0; }
+  .nav-section-title {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    padding: 0 1.25rem 0.4rem;
+  }
+  .nav-item {
+    display: block;
+    padding: 0.35rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--text2);
+    text-decoration: none;
+    font-family: var(--serif);
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .nav-item:hover { color: var(--text); background: var(--bg3); }
+  .nav-item.active { color: var(--accent1); border-left-color: var(--accent1); background: rgba(224,123,57,0.06); }
+  .nav-item.sub { padding-left: 2rem; font-size: 0.78rem; color: var(--text3); }
+  .nav-item.sub:hover { color: var(--text2); }
+
+  /* ── MAIN CONTENT ── */
+  #main {
+    flex: 1;
+    width: 100%;
+    max-width: none;
+    padding: 3rem clamp(2rem, 4vw, 5rem);
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2.5rem;
+    margin-bottom: 3rem;
+  }
+  .hero .tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent1);
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: 2.6rem;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 920px;
+  }
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .quick-nav a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .q1 { background: rgba(224,123,57,0.15); color: var(--accent1); border: 1px solid rgba(224,123,57,0.3); }
+  .q1:hover { background: rgba(224,123,57,0.25); }
+  .q2 { background: rgba(79,168,213,0.15); color: var(--accent2); border: 1px solid rgba(79,168,213,0.3); }
+  .q2:hover { background: rgba(79,168,213,0.25); }
+  .q3 { background: rgba(109,186,126,0.15); color: var(--accent3); border: 1px solid rgba(109,186,126,0.3); }
+  .q3:hover { background: rgba(109,186,126,0.25); }
+  .q4 { background: rgba(201,123,184,0.15); color: var(--accent4); border: 1px solid rgba(201,123,184,0.3); }
+  .q4:hover { background: rgba(201,123,184,0.25); }
+
+  /* ── CHAPTER SECTIONS ── */
+  .chapter {
+    margin-bottom: 4rem;
+    padding-top: 1rem;
+  }
+  .chapter-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+  }
+  .chapter h2 {
+    font-family: var(--display);
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-intro {
+    font-size: 1.05rem;
+    color: var(--text2);
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    margin: 2rem 0 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--accent1);
+  }
+  h4 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--text2);
+  }
+
+  p { margin-bottom: 1rem; }
+  p + p { margin-top: 0; }
+
+  /* ── INFO BOXES ── */
+  .box {
+    border-radius: 4px;
+    padding: 1.1rem 1.4rem;
+    margin: 1.5rem 0;
+    border-left: 3px solid;
+    background: var(--bg2);
+  }
+  .box.tip { border-color: var(--accent3); }
+  .box.warn { border-color: var(--accent5); }
+  .box.key { border-color: var(--accent2); }
+  .box.exam { border-color: var(--accent6); }
+  .box.def { border-color: var(--accent4); }
+  .box-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .tip .box-title { color: var(--accent3); }
+  .warn .box-title { color: var(--accent5); }
+  .key .box-title { color: var(--accent2); }
+  .exam .box-title { color: var(--accent6); }
+  .def .box-title { color: var(--accent4); }
+  .box p { margin-bottom: 0.4rem; font-size: 0.95rem; }
+  .box p:last-child { margin-bottom: 0; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--bg3);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-weight: 500;
+    color: var(--text2);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:nth-child(even) td { background: var(--bg2); }
+  tr:hover td { background: var(--bg3); }
+
+  /* ── DIAGRAM ── */
+  .diagram {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .diagram svg { display: block; max-width: 100%; }
+  .diagram-caption {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text3);
+    text-align: center;
+    margin-top: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CODE ── */
+  .code-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.1rem 1.3rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    line-height: 1.7;
+    color: var(--accent3);
+  }
+
+  /* ── STEP LIST ── */
+  .steps { margin: 1rem 0 1.5rem; }
+  .step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .step-body { font-size: 0.95rem; line-height: 1.7; }
+  .step-body strong { font-weight: 600; }
+
+  /* ── GRID ── */
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.1rem;
+  }
+  .card h5 {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .card p { font-size: 0.88rem; line-height: 1.6; color: var(--text2); margin: 0; }
+
+  /* ── COLOR ACCENTS PER CHAPTER ── */
+  .c1 h2, .c1 .chapter-label, .c1 h3 { color: var(--accent1); }
+  .c1 h3 { border-left-color: var(--accent1); }
+  .c2 h2, .c2 .chapter-label, .c2 h3 { color: var(--accent2); }
+  .c2 h3 { border-left-color: var(--accent2); }
+  .c3 h2, .c3 .chapter-label, .c3 h3 { color: var(--accent3); }
+  .c3 h3 { border-left-color: var(--accent3); }
+  .c4 h2, .c4 .chapter-label, .c4 h3 { color: var(--accent4); }
+  .c4 h3 { border-left-color: var(--accent4); }
+
+  ul, ol { padding-left: 1.5rem; margin: 0.5rem 0 1rem; }
+  li { margin-bottom: 0.4rem; line-height: 1.7; }
+
+  .tag-pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-right: 0.3rem;
+    vertical-align: middle;
+  }
+  .p1 { background: rgba(224,123,57,0.2); color: var(--accent1); }
+  .p2 { background: rgba(79,168,213,0.2); color: var(--accent2); }
+  .p3 { background: rgba(109,186,126,0.2); color: var(--accent3); }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent1);
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { max-width: 100%; padding: 2rem 1.5rem; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+
+  @media (min-width: 1400px) {
+    #main { max-width: none; }
+    .grid3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .table-wrap, .diagram, .box, .code-block { margin-left: 0; margin-right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h1>Unit IV — Network Security</h1>
+    <p>Complete Study Guide</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Part 1 · IPSec</div>
+    <a class="nav-item" href="#ipsec-intro">1.1 Introduction</a>
+    <a class="nav-item sub" href="#ipsec-why">Why IPSec?</a>
+    <a class="nav-item" href="#ipsec-arch">1.2 Architecture</a>
+    <a class="nav-item sub" href="#ipv4-ipv6">IPv4 vs IPv6</a>
+    <a class="nav-item sub" href="#sa">Security Associations</a>
+    <a class="nav-item" href="#ipsec-proto">1.3 IPSec Protocols</a>
+    <a class="nav-item sub" href="#ah">AH Protocol</a>
+    <a class="nav-item sub" href="#esp">ESP Protocol</a>
+    <a class="nav-item sub" href="#isakmp">ISAKMP</a>
+    <a class="nav-item sub" href="#ipsec-ops">Operations (Mode)</a>
+    <a class="nav-item" href="#vpn">1.4 VPN</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Part 2 · Web Security</div>
+    <a class="nav-item" href="#web-intro">2.1 Introduction</a>
+    <a class="nav-item" href="#ssl">2.2 SSL Overview</a>
+    <a class="nav-item sub" href="#ssl-session">Session vs Connection</a>
+    <a class="nav-item" href="#ssl-record">2.3 Record Protocol</a>
+    <a class="nav-item" href="#ssl-ccs">2.4 Change Cipher Spec</a>
+    <a class="nav-item" href="#ssl-alert">2.5 Alert Protocol</a>
+    <a class="nav-item" href="#ssl-handshake">2.6 Handshake Protocol</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Part 3 · Email Security</div>
+    <a class="nav-item" href="#email-intro">3.1 Introduction</a>
+    <a class="nav-item" href="#pgp">3.2 PGP</a>
+    <a class="nav-item" href="#mime">3.3 MIME</a>
+    <a class="nav-item" href="#smime">3.4 S/MIME</a>
+    <a class="nav-item" href="#email-compare">3.5 Comparison</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Part 4 · SET</div>
+    <a class="nav-item" href="#set">4.1 Secure E-Transaction</a>
+    <a class="nav-item sub" href="#set-parties">Participants</a>
+    <a class="nav-item sub" href="#set-flow">Transaction Flow</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="tag">Unit IV · Network Security · Exam Preparation</p>
+    <h1>Security Requirements: A Complete Study Guide</h1>
+    <p>Everything you need to understand IPSec, Web Security (SSL/TLS), Email Security, and Secure Electronic Transactions — explained from scratch, with no prior knowledge assumed.</p>
+    <div class="quick-nav">
+      <a class="q1" href="#ipsec-intro">Part 1: IPSec</a>
+      <a class="q2" href="#web-intro">Part 2: Web Security</a>
+      <a class="q3" href="#email-intro">Part 3: Email Security</a>
+      <a class="q4" href="#set">Part 4: SET</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PART 1: IPSEC
+  ═══════════════════════════════════════════════ -->
+
+  <div id="ipsec-intro" class="chapter c1">
+    <p class="chapter-label">Part 1 — IPSec</p>
+    <h2>1.1 Introduction to IP Security</h2>
+
+    <p class="chapter-intro">
+      IP (Internet Protocol) was originally designed for reliability, not security. It had no built-in mechanism to prevent attackers from reading, modifying, or forging packets. IPSec (IP Security) is a suite of protocols added to fix this gap — it works at the <em>network layer</em> to protect all traffic passing through.
+    </p>
+
+    <div id="ipsec-why"></div>
+    <h3>Why Do We Need IPSec?</h3>
+
+    <p>When data travels over the internet, it passes through many intermediate routers and networks. Any of those intermediate points could:</p>
+    <ul>
+      <li><strong>Eavesdrop</strong> — read your packets (confidentiality threat)</li>
+      <li><strong>Modify</strong> — change packet contents in transit (integrity threat)</li>
+      <li><strong>Impersonate</strong> — send fake packets pretending to be you (authentication threat)</li>
+      <li><strong>Replay</strong> — capture and re-send old packets to fool a system</li>
+    </ul>
+
+    <div class="box key">
+      <p class="box-title">🔑 Core Concept</p>
+      <p>IPSec provides three fundamental security services: <strong>Confidentiality</strong> (encryption), <strong>Integrity</strong> (tamper detection), and <strong>Authentication</strong> (proving identity). It operates at Layer 3 (Network Layer), so it protects ALL applications automatically — unlike SSL which must be added per-application.</p>
+    </div>
+
+    <h3>Applications of IPSec</h3>
+    <div class="grid3">
+      <div class="card">
+        <h5 style="color:var(--accent1)">VPN</h5>
+        <p>Creating private tunnels over the public internet — most common use.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent1)">Remote Access</h5>
+        <p>Employees securely connecting to company networks from home.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent1)">Branch Connectivity</h5>
+        <p>Securely linking office branches over the internet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div id="ipsec-arch" class="chapter c1">
+    <p class="chapter-label">Part 1 — IPSec</p>
+    <h2>1.2 IPSec Architecture</h2>
+    <p class="chapter-intro">IPSec is not a single protocol — it's a framework of protocols, documents, and algorithms working together.</p>
+
+    <div id="ipv4-ipv6"></div>
+    <h3>IPv4 vs IPv6 and IPSec</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+        <tr><td>IPSec support</td><td>Optional (added later)</td><td>Mandatory (built-in)</td></tr>
+        <tr><td>Address size</td><td>32-bit (4 billion addresses)</td><td>128-bit (340 undecillion)</td></tr>
+        <tr><td>Header</td><td>Variable, no IPSec fields</td><td>Fixed, IPSec extension headers</td></tr>
+        <tr><td>NAT problems</td><td>Yes — NAT breaks IPSec AH</td><td>No NAT needed</td></tr>
+        <tr><td>Deployment</td><td>Current standard</td><td>Growing adoption</td></tr>
+      </table>
+    </div>
+
+    <div id="sa"></div>
+    <h3>Security Association (SA)</h3>
+
+    <p>Before two parties can communicate securely using IPSec, they must agree on how to do it. This agreement is called a <strong>Security Association (SA)</strong>.</p>
+
+    <div class="box def">
+      <p class="box-title">📖 Definition</p>
+      <p>A <strong>Security Association (SA)</strong> is a one-way, logical connection between two parties that defines all the parameters for securing that specific communication — which algorithm to use, what keys to use, how long those keys are valid, etc.</p>
+    </div>
+
+    <p>Because an SA is <em>one-directional</em>, you need <strong>two SAs</strong> for two-way (bidirectional) communication — one for each direction.</p>
+
+    <h4>What an SA Contains</h4>
+    <ul>
+      <li><strong>Security Parameters Index (SPI)</strong> — a 32-bit number that uniquely identifies this SA</li>
+      <li><strong>IP Destination Address</strong> — the destination of traffic this SA applies to</li>
+      <li><strong>Security Protocol Identifier</strong> — whether this SA uses AH or ESP</li>
+      <li><strong>Encryption algorithm and keys</strong></li>
+      <li><strong>Authentication algorithm and keys</strong></li>
+      <li><strong>Lifetime</strong> — when does this SA expire?</li>
+      <li><strong>Sequence number counter</strong> — to prevent replay attacks</li>
+    </ul>
+
+    <h4>Security Association Database (SAD)</h4>
+    <p>All active SAs are stored in a <strong>Security Association Database (SAD)</strong>. When a packet arrives, the system looks up the SAD using the triple: <span class="tag-pill p1">(Destination IP, SPI, Protocol)</span></p>
+
+    <h4>Security Policy Database (SPD)</h4>
+    <p>The <strong>SPD</strong> defines what to do with each type of traffic: apply IPSec? bypass it? discard it? Think of SPD as the rulebook and SAD as the active sessions.</p>
+
+    <!-- Architecture Diagram -->
+    <div class="diagram">
+      <svg viewBox="0 0 680 260" width="100%">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#7a746c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- Host A -->
+        <rect x="20" y="95" width="100" height="70" rx="6" fill="#252320" stroke="#3a3733"/>
+        <text x="70" y="126" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="13" fill="#e8e3dc">Host A</text>
+        <text x="70" y="146" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#7a746c">Application</text>
+
+        <!-- Router -->
+        <rect x="200" y="80" width="120" height="100" rx="6" fill="#2e2b28" stroke="#e07b39" stroke-width="1.2"/>
+        <text x="260" y="120" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="13" fill="#e07b39">IPSec</text>
+        <text x="260" y="138" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="13" fill="#e07b39">Gateway</text>
+        <text x="260" y="156" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#7a746c">SA lookup, AH/ESP</text>
+
+        <!-- Internet Cloud -->
+        <ellipse cx="430" cy="130" rx="70" ry="40" fill="#1a1917" stroke="#3a3733" stroke-dasharray="4 3"/>
+        <text x="430" y="126" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="12" fill="#7a746c">Internet</text>
+        <text x="430" y="142" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#3a3733">(encrypted tunnel)</text>
+
+        <!-- Remote Host -->
+        <rect x="560" y="95" width="100" height="70" rx="6" fill="#252320" stroke="#3a3733"/>
+        <text x="610" y="126" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="13" fill="#e8e3dc">Host B</text>
+        <text x="610" y="146" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#7a746c">Application</text>
+
+        <!-- Arrows -->
+        <line x1="120" y1="130" x2="198" y2="130" stroke="#7a746c" stroke-width="1" marker-end="url(#arr)"/>
+        <line x1="322" y1="130" x2="358" y2="130" stroke="#e07b39" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="502" y1="130" x2="558" y2="130" stroke="#7a746c" stroke-width="1" marker-end="url(#arr)"/>
+
+        <!-- Labels -->
+        <text x="155" y="120" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#7a746c">plaintext</text>
+        <text x="442" y="184" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e07b39">AH / ESP tunnel</text>
+        <text x="530" y="120" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#7a746c">plaintext</text>
+
+        <!-- SAD/SPD boxes -->
+        <rect x="180" y="200" width="80" height="40" rx="4" fill="#1a1917" stroke="#3a3733"/>
+        <text x="220" y="218" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#4fa8d5">SAD</text>
+        <text x="220" y="232" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Active SAs</text>
+        <rect x="280" y="200" width="80" height="40" rx="4" fill="#1a1917" stroke="#3a3733"/>
+        <text x="320" y="218" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6dba7e">SPD</text>
+        <text x="320" y="232" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Policy rules</text>
+        <line x1="260" y1="180" x2="250" y2="200" stroke="#3a3733" stroke-width="0.8"/>
+        <line x1="260" y1="180" x2="320" y2="200" stroke="#3a3733" stroke-width="0.8"/>
+      </svg>
+      <p class="diagram-caption">Fig 1.1 — IPSec gateway architecture showing SA lookup and tunnel encryption</p>
+    </div>
+  </div>
+
+  <!-- IPSEC PROTOCOLS -->
+  <div id="ipsec-proto" class="chapter c1">
+    <p class="chapter-label">Part 1 — IPSec</p>
+    <h2>1.3 IPSec Protocols</h2>
+    <p class="chapter-intro">IPSec uses two main security protocols: Authentication Header (AH) and Encapsulating Security Payload (ESP). They can be used independently or together.</p>
+
+    <!-- AH PROTOCOL -->
+    <div id="ah"></div>
+    <h3>Authentication Header (AH) Protocol</h3>
+
+    <p>AH provides authentication and integrity for IP packets. Think of it as a <em>tamper-proof seal</em> — it proves the packet came from a legitimate sender and was not modified in transit.</p>
+
+    <div class="box key">
+      <p class="box-title">What AH Does</p>
+      <p>✅ <strong>Authentication</strong> — verifies the packet came from the claimed sender<br>
+      ✅ <strong>Integrity</strong> — detects any modification of the packet<br>
+      ✅ <strong>Anti-replay</strong> — prevents old packets from being re-used<br>
+      ❌ <strong>No Confidentiality</strong> — AH does NOT encrypt the data</p>
+    </div>
+
+    <h4>AH Header Fields</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+        <tr><td>Next Header</td><td>8 bits</td><td>Type of the next header (e.g., TCP = 6, UDP = 17)</td></tr>
+        <tr><td>Payload Length</td><td>8 bits</td><td>Length of the AH header in 32-bit words minus 2</td></tr>
+        <tr><td>Reserved</td><td>16 bits</td><td>Set to zero, for future use</td></tr>
+        <tr><td>Security Parameters Index (SPI)</td><td>32 bits</td><td>Identifies the Security Association to use</td></tr>
+        <tr><td>Sequence Number</td><td>32 bits</td><td>Monotonically increasing counter for anti-replay</td></tr>
+        <tr><td>Authentication Data (ICV)</td><td>Variable</td><td>Integrity Check Value — the MAC/hash of the packet</td></tr>
+      </table>
+    </div>
+
+    <h4>How AH Authentication Works</h4>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">1</div>
+        <div class="step-body">Sender computes a <strong>MAC (Message Authentication Code)</strong> over the entire IP packet (including immutable IP header fields, AH header with ICV zeroed, and payload) using a shared secret key.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">2</div>
+        <div class="step-body">The computed MAC is placed in the <strong>Authentication Data (ICV)</strong> field of the AH header.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">3</div>
+        <div class="step-body">Receiver re-computes the MAC over the received packet using the same key and compares with the ICV field. If they match → packet is authentic and unmodified.</div>
+      </div>
+    </div>
+
+    <div class="box exam">
+      <p class="box-title">⚠️ Exam Point — AH & NAT Problem</p>
+      <p>AH authenticates the IP header, including IP addresses. NAT (Network Address Translation) changes IP addresses. This means <strong>AH breaks when NAT is used</strong> — the addresses in the packet change, making the MAC invalid. This is why ESP (not AH) is preferred in most practical deployments.</p>
+    </div>
+
+    <!-- ESP PROTOCOL -->
+    <div id="esp"></div>
+    <h3>Encapsulating Security Payload (ESP) Protocol</h3>
+
+    <p>ESP is the "full security" protocol — it provides <em>everything AH does, plus confidentiality (encryption)</em>. It wraps (encapsulates) the payload in encryption.</p>
+
+    <div class="box key">
+      <p class="box-title">What ESP Does</p>
+      <p>✅ <strong>Confidentiality</strong> — encrypts the data<br>
+      ✅ <strong>Authentication</strong> — authenticates the packet (optional)<br>
+      ✅ <strong>Integrity</strong> — detects modifications<br>
+      ✅ <strong>Anti-replay</strong> — sequence numbers<br>
+      ⚠️ <strong>Partial header coverage</strong> — does NOT authenticate the outer IP header (in tunnel mode)</p>
+    </div>
+
+    <h4>ESP Packet Structure</h4>
+    <div class="diagram">
+      <svg viewBox="0 0 680 160" width="100%">
+        <!-- ESP Header -->
+        <rect x="20" y="40" width="120" height="80" rx="4" fill="#2e2b28" stroke="#e07b39" stroke-width="1"/>
+        <text x="80" y="70" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#e07b39">ESP Header</text>
+        <text x="80" y="86" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">SPI (32-bit)</text>
+        <text x="80" y="100" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Seq Num (32-bit)</text>
+
+        <!-- Encrypted payload -->
+        <rect x="150" y="40" width="260" height="80" rx="4" fill="rgba(79,168,213,0.12)" stroke="#4fa8d5" stroke-width="1" stroke-dasharray="5 3"/>
+        <text x="280" y="72" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="12" fill="#4fa8d5">Encrypted Payload</text>
+        <text x="280" y="90" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#7a746c">(data + padding + pad length + next header)</text>
+
+        <!-- ESP Trailer -->
+        <rect x="420" y="40" width="100" height="80" rx="4" fill="#252320" stroke="#3a3733"/>
+        <text x="470" y="75" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#b8b2a8">ESP Trailer</text>
+        <text x="470" y="92" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">(inside encryption)</text>
+
+        <!-- ICV -->
+        <rect x="530" y="40" width="120" height="80" rx="4" fill="rgba(109,186,126,0.12)" stroke="#6dba7e" stroke-width="1"/>
+        <text x="590" y="75" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#6dba7e">Auth Data</text>
+        <text x="590" y="92" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">ICV (optional)</text>
+
+        <!-- Brace labels -->
+        <text x="280" y="20" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#4fa8d5">← Encrypted →</text>
+        <text x="390" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6dba7e">← Authenticated (when auth used) →</text>
+      </svg>
+      <p class="diagram-caption">Fig 1.2 — ESP packet structure: encrypted region and optional authentication</p>
+    </div>
+
+    <h4>AH vs ESP — Side-by-Side Comparison</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Feature</th><th>AH</th><th>ESP</th></tr>
+        <tr><td>Confidentiality (Encryption)</td><td>❌ No</td><td>✅ Yes</td></tr>
+        <tr><td>Authentication</td><td>✅ Yes (whole packet)</td><td>✅ Yes (optional, not outer IP header)</td></tr>
+        <tr><td>Integrity</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+        <tr><td>Anti-replay</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+        <tr><td>IP Header Coverage</td><td>Full IP header</td><td>Only inner IP header (tunnel mode)</td></tr>
+        <tr><td>NAT Compatible</td><td>❌ No</td><td>✅ Yes (NAT-T)</td></tr>
+        <tr><td>IP Protocol Number</td><td>51</td><td>50</td></tr>
+      </table>
+    </div>
+
+    <!-- ISAKMP -->
+    <div id="isakmp"></div>
+    <h3>ISAKMP — Internet Security Association and Key Management Protocol</h3>
+
+    <p>ISAKMP defines how two devices negotiate and establish Security Associations. It answers the question: <em>"Before we can encrypt anything, how do we agree on what to use?"</em></p>
+
+    <div class="box def">
+      <p class="box-title">📖 Definition</p>
+      <p>ISAKMP provides a framework for authentication, key exchange, and SA negotiation. It defines message formats and procedures but does not define the specific cryptographic algorithms — those are chosen during negotiation.</p>
+    </div>
+
+    <h4>IKE — Internet Key Exchange</h4>
+    <p>IKE is the protocol that actually implements ISAKMP. It runs in two phases:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">Phase 1</div>
+        <div class="step-body"><strong>Establish a secure channel (IKE SA)</strong> — The two parties authenticate each other and create an encrypted, authenticated channel (using Diffie-Hellman key exchange). This is used only for managing IPSec — not for actual data transfer.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">Phase 2</div>
+        <div class="step-body"><strong>Establish IPSec SAs</strong> — Using the secure channel from Phase 1, the parties negotiate the actual AH/ESP security associations for data transfer. This is faster since the channel is already secure.</div>
+      </div>
+    </div>
+
+    <h4>What ISAKMP Negotiates</h4>
+    <ul>
+      <li>Encryption algorithm (AES, 3DES…)</li>
+      <li>Authentication algorithm (HMAC-SHA, HMAC-MD5…)</li>
+      <li>Diffie-Hellman group (for key exchange)</li>
+      <li>SA lifetime</li>
+      <li>Authentication method (pre-shared key, certificates)</li>
+    </ul>
+
+    <!-- IPSEC OPERATIONS -->
+    <div id="ipsec-ops"></div>
+    <h3>IPSec Modes of Operation</h3>
+
+    <p>Both AH and ESP can operate in two modes: <strong>Transport Mode</strong> and <strong>Tunnel Mode</strong>.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h5 style="color:var(--accent1)">Transport Mode</h5>
+        <p>Only the payload (data) is protected. The original IP header remains intact. Used for end-to-end communication between two hosts. The endpoints must both support IPSec.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent2)">Tunnel Mode</h5>
+        <p>The <em>entire original IP packet</em> (header + data) is encapsulated inside a new IP packet with a new header. Used for VPNs — the original packet is completely hidden.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 680 220" width="100%">
+        <!-- Transport Mode -->
+        <text x="20" y="20" font-family="'Source Serif 4',serif" font-size="13" fill="#e07b39">Transport Mode</text>
+        <rect x="20" y="30" width="100" height="40" rx="4" fill="#252320" stroke="#3a3733"/>
+        <text x="70" y="55" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">IP Header</text>
+        <rect x="125" y="30" width="80" height="40" rx="4" fill="#2e2b28" stroke="#e07b39"/>
+        <text x="165" y="55" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e07b39">AH/ESP Hdr</text>
+        <rect x="210" y="30" width="220" height="40" rx="4" fill="rgba(79,168,213,0.12)" stroke="#4fa8d5" stroke-dasharray="4 3"/>
+        <text x="320" y="55" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#4fa8d5">TCP/UDP + Data (encrypted)</text>
+        <text x="300" y="85" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">← protected by AH/ESP →</text>
+
+        <!-- Tunnel Mode -->
+        <text x="20" y="120" font-family="'Source Serif 4',serif" font-size="13" fill="#4fa8d5">Tunnel Mode</text>
+        <rect x="20" y="130" width="90" height="40" rx="4" fill="#252320" stroke="#4fa8d5" stroke-width="1.5"/>
+        <text x="65" y="155" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#4fa8d5">New IP Hdr</text>
+        <rect x="115" y="130" width="80" height="40" rx="4" fill="#2e2b28" stroke="#e07b39"/>
+        <text x="155" y="155" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e07b39">AH/ESP Hdr</text>
+
+        <!-- Encrypted block containing original IP+data -->
+        <rect x="200" y="118" width="310" height="66" rx="6" fill="rgba(79,168,213,0.08)" stroke="#4fa8d5" stroke-dasharray="5 3"/>
+        <text x="355" y="136" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#4fa8d5">ENCRYPTED</text>
+        <rect x="210" y="140" width="90" height="34" rx="4" fill="#252320" stroke="#3a3733"/>
+        <text x="255" y="161" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#b8b2a8">Orig IP Hdr</text>
+        <rect x="308" y="140" width="190" height="34" rx="4" fill="#1a1917" stroke="#3a3733"/>
+        <text x="403" y="161" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">TCP/UDP + Data</text>
+
+        <text x="355" y="200" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Original packet fully hidden — only new IP header visible</text>
+      </svg>
+      <p class="diagram-caption">Fig 1.3 — Transport mode vs Tunnel mode packet structure</p>
+    </div>
+  </div>
+
+  <!-- VPN -->
+  <div id="vpn" class="chapter c1">
+    <p class="chapter-label">Part 1 — IPSec</p>
+    <h2>1.4 Virtual Private Network (VPN)</h2>
+
+    <p class="chapter-intro">A VPN uses IPSec (usually in tunnel mode) to create a private, encrypted "tunnel" through the public internet, making it behave like a private network.</p>
+
+    <h3>How a VPN Works</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">1</div>
+        <div class="step-body">Your device sends a packet destined for a company server. Instead of going directly, it goes to the <strong>VPN gateway</strong>.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">2</div>
+        <div class="step-body">The VPN gateway <strong>encapsulates</strong> your original packet inside a new encrypted ESP/AH packet (tunnel mode). The new outer IP header has the remote gateway's address.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">3</div>
+        <div class="step-body">The encrypted packet travels through the internet. No one can see the original packet's content or destination.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(224,123,57,0.15);color:var(--accent1)">4</div>
+        <div class="step-body">The remote gateway <strong>decapsulates</strong> and decrypts the packet, then forwards the original packet to the destination server.</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h5 style="color:var(--accent3)">Site-to-Site VPN</h5>
+        <p>Connects two entire networks (e.g., two office branches). The gateways handle all IPSec — individual computers don't need to know about it.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent2)">Remote Access VPN</h5>
+        <p>Connects individual users to a network. The user's device runs VPN client software that handles IPSec.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ═══════════════════════════════════════════════
+       PART 2: WEB SECURITY / SSL
+  ═══════════════════════════════════════════════ -->
+
+  <div id="web-intro" class="chapter c2">
+    <p class="chapter-label">Part 2 — Web Security</p>
+    <h2>2.1 Introduction to Web Security</h2>
+
+    <p class="chapter-intro">
+      When you visit a website, your browser and the server exchange sensitive data — passwords, credit card numbers, personal details. Without security, any attacker between you and the server can read or modify this data. Web security protocols protect this communication at the application layer.
+    </p>
+
+    <h3>Threats to Web Security</h3>
+    <div class="grid3">
+      <div class="card">
+        <h5 style="color:var(--accent6)">Eavesdropping</h5>
+        <p>Reading your HTTP traffic to steal passwords or data.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent6)">Man-in-the-Middle</h5>
+        <p>Intercepting and modifying traffic between browser and server.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent6)">Server Impersonation</h5>
+        <p>Fake websites pretending to be your bank or email provider.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SSL -->
+  <div id="ssl" class="chapter c2">
+    <p class="chapter-label">Part 2 — Web Security</p>
+    <h2>2.2 Secure Socket Layer (SSL)</h2>
+
+    <p class="chapter-intro">SSL (now replaced by TLS, but still called SSL colloquially) is the protocol that secures HTTPS. It sits between the Transport layer (TCP) and the Application layer (HTTP), providing a transparent security layer.</p>
+
+    <div class="box key">
+      <p class="box-title">SSL vs TLS</p>
+      <p>SSL was developed by Netscape. TLS (Transport Layer Security) is the standardized successor by IETF. TLS 1.0 ≈ SSL 3.1. Today we use TLS 1.2 and TLS 1.3, but the protocol is still commonly called "SSL". In exams, SSL and TLS are treated as the same concept.</p>
+    </div>
+
+    <h3>What SSL Provides</h3>
+    <ul>
+      <li><strong>Confidentiality</strong> — all data is encrypted using symmetric encryption</li>
+      <li><strong>Integrity</strong> — MAC prevents undetected modifications</li>
+      <li><strong>Authentication</strong> — server (and optionally client) authenticated via certificates</li>
+    </ul>
+
+    <h3>SSL Architecture — Sub-Protocols</h3>
+    <p>SSL is structured as multiple sub-protocols stacked on top of the SSL Record Protocol:</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 680 200" width="100%">
+        <!-- Record Protocol base -->
+        <rect x="20" y="150" width="620" height="40" rx="4" fill="#2e2b28" stroke="#4fa8d5" stroke-width="1.2"/>
+        <text x="330" y="175" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="13" fill="#4fa8d5">SSL Record Protocol</text>
+        <text x="330" y="190" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">(Fragmentation, Compression, MAC, Encryption)</text>
+
+        <!-- Four upper protocols -->
+        <rect x="20" y="90" width="135" height="45" rx="4" fill="#252320" stroke="#6dba7e"/>
+        <text x="88" y="110" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="11" fill="#6dba7e">Handshake</text>
+        <text x="88" y="126" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Protocol</text>
+
+        <rect x="165" y="90" width="135" height="45" rx="4" fill="#252320" stroke="#e8c84a"/>
+        <text x="233" y="110" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="11" fill="#e8c84a">Change Cipher</text>
+        <text x="233" y="126" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Spec Protocol</text>
+
+        <rect x="310" y="90" width="135" height="45" rx="4" fill="#252320" stroke="#e05f5f"/>
+        <text x="378" y="110" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="11" fill="#e05f5f">Alert</text>
+        <text x="378" y="126" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Protocol</text>
+
+        <rect x="455" y="90" width="185" height="45" rx="4" fill="#252320" stroke="#c97bb8"/>
+        <text x="548" y="110" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="11" fill="#c97bb8">Application Data</text>
+        <text x="548" y="126" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Protocol (HTTP, etc.)</text>
+
+        <!-- TCP below -->
+        <rect x="20" y="30" width="620" height="35" rx="4" fill="#1a1917" stroke="#3a3733"/>
+        <text x="330" y="52" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#7a746c">TCP (Transport Layer)</text>
+
+        <!-- Arrows showing stacking -->
+        <line x1="330" y1="65" x2="330" y2="88" stroke="#3a3733" stroke-width="1" marker-end="url(#arr)"/>
+        <line x1="330" y1="135" x2="330" y2="148" stroke="#3a3733" stroke-width="1" marker-end="url(#arr)"/>
+      </svg>
+      <p class="diagram-caption">Fig 2.1 — SSL protocol stack showing all sub-protocols</p>
+    </div>
+
+    <div id="ssl-session"></div>
+    <h3>SSL Session vs SSL Connection</h3>
+
+    <p>This distinction is important and frequently asked in exams.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Aspect</th><th>SSL Session</th><th>SSL Connection</th></tr>
+        <tr><td>What is it?</td><td>A long-lived cryptographic relationship between client and server</td><td>A specific transport layer link (TCP connection) using an SSL session</td></tr>
+        <tr><td>Duration</td><td>Persists across multiple connections</td><td>Transient — exists for one communication</td></tr>
+        <tr><td>Key generation</td><td>Full key exchange (expensive)</td><td>Reuses session's master secret</td></tr>
+        <tr><td>Created by</td><td>Handshake Protocol</td><td>Each new TCP connection</td></tr>
+        <tr><td>State info</td><td>Session ID, certificate, compression method, master secret</td><td>Random values, MAC secrets, encryption keys</td></tr>
+        <tr><td>Relationship</td><td>One session can have MULTIPLE connections</td><td>Each connection belongs to ONE session</td></tr>
+      </table>
+    </div>
+
+    <div class="box tip">
+      <p class="box-title">💡 Simple Analogy</p>
+      <p>Think of a session like a <strong>hotel loyalty membership</strong> and a connection like a <strong>single hotel stay</strong>. Your membership persists for years; each stay is temporary. New stays can use existing membership details without going through the full sign-up again — just like new connections reuse the session's master secret.</p>
+    </div>
+
+    <h4>SSL Session State Parameters</h4>
+    <ul>
+      <li><strong>Session ID</strong> — unique identifier for this session</li>
+      <li><strong>Peer Certificate</strong> — X.509 certificate of the peer</li>
+      <li><strong>Compression Method</strong> — algorithm used for compression</li>
+      <li><strong>Cipher Suite</strong> — key exchange + bulk encryption + MAC algorithm</li>
+      <li><strong>Master Secret</strong> — 48-byte secret shared between client and server</li>
+      <li><strong>Is Resumable</strong> — can this session be used for new connections?</li>
+    </ul>
+
+    <h4>SSL Connection State Parameters</h4>
+    <ul>
+      <li><strong>Server/Client Random</strong> — random bytes for key derivation</li>
+      <li><strong>Server/Client Write MAC Secret</strong> — keys for MAC computation</li>
+      <li><strong>Server/Client Write Key</strong> — encryption keys</li>
+      <li><strong>Server/Client Write IV</strong> — initialization vector for block ciphers</li>
+      <li><strong>Sequence Numbers</strong> — for anti-replay, separate for each direction</li>
+    </ul>
+  </div>
+
+  <!-- SSL RECORD -->
+  <div id="ssl-record" class="chapter c2">
+    <p class="chapter-label">Part 2 — Web Security</p>
+    <h2>2.3 SSL Record Protocol</h2>
+
+    <p class="chapter-intro">The Record Protocol is the foundation of SSL — it processes all data (from Handshake, Alert, Change Cipher Spec, and Application) before sending it over TCP. It provides confidentiality and integrity.</p>
+
+    <h3>Record Protocol Processing Steps</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(79,168,213,0.15);color:var(--accent2)">1</div>
+        <div class="step-body"><strong>Fragmentation</strong> — The upper-layer message is broken into fragments of at most 2¹⁴ bytes (16 KB) each.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(79,168,213,0.15);color:var(--accent2)">2</div>
+        <div class="step-body"><strong>Compression</strong> — Each fragment is compressed (optional; often NULL = no compression). Compression must be lossless and must not increase size by more than 1024 bytes.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(79,168,213,0.15);color:var(--accent2)">3</div>
+        <div class="step-body"><strong>Add MAC</strong> — A Message Authentication Code is computed over the compressed data (+ sequence number + content type + version + length) using the MAC secret. This ensures integrity.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(79,168,213,0.15);color:var(--accent2)">4</div>
+        <div class="step-body"><strong>Encryption</strong> — The compressed data + MAC is encrypted using the negotiated symmetric cipher (e.g., AES). Padding is added as needed for block ciphers.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(79,168,213,0.15);color:var(--accent2)">5</div>
+        <div class="step-body"><strong>Add Record Header</strong> — A 5-byte header is prepended: Content Type (1 byte), Version (2 bytes), Length (2 bytes). This is sent over TCP.</div>
+      </div>
+    </div>
+
+    <h4>SSL Record Header Fields</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Field</th><th>Size</th><th>Values / Meaning</th></tr>
+        <tr><td>Content Type</td><td>1 byte</td><td>20 = Change Cipher Spec, 21 = Alert, 22 = Handshake, 23 = Application Data</td></tr>
+        <tr><td>Major Version</td><td>1 byte</td><td>3 (for SSL 3.0 and all TLS versions)</td></tr>
+        <tr><td>Minor Version</td><td>1 byte</td><td>0=SSL3.0, 1=TLS1.0, 2=TLS1.1, 3=TLS1.2</td></tr>
+        <tr><td>Length</td><td>2 bytes</td><td>Length of the plaintext (compressed) fragment in bytes, max 2¹⁴</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHANGE CIPHER SPEC -->
+  <div id="ssl-ccs" class="chapter c2">
+    <p class="chapter-label">Part 2 — Web Security</p>
+    <h2>2.4 Change Cipher Spec Protocol</h2>
+
+    <p class="chapter-intro">This is the simplest SSL sub-protocol — it consists of exactly one message, containing a single byte with value 1.</p>
+
+    <div class="box def">
+      <p class="box-title">📖 Purpose</p>
+      <p>The Change Cipher Spec protocol signals that <strong>both parties should now switch to using the newly negotiated cipher suite and keys</strong>. It marks the boundary between the unencrypted/old-cipher and encrypted/new-cipher phases of communication.</p>
+    </div>
+
+    <h3>When is it Sent?</h3>
+    <p>During the SSL Handshake, after all parameters are negotiated and both parties have derived session keys, each side sends a Change Cipher Spec message. The message says: <em>"Starting now, I will use the new keys and algorithms we just agreed on."</em></p>
+
+    <ul>
+      <li>Client sends Change Cipher Spec after sending its key material</li>
+      <li>Server sends Change Cipher Spec before sending its Finished message</li>
+      <li>After this, all subsequent messages are encrypted with the new cipher suite</li>
+    </ul>
+
+    <div class="box exam">
+      <p class="box-title">⚠️ Exam Point</p>
+      <p>Change Cipher Spec is NOT part of the Handshake Protocol — it's a separate sub-protocol. It uses Content Type = 20. The message itself is just 1 byte (value = 1). It triggers copying of the pending cipher state to the current cipher state in the SSL connection state machine.</p>
+    </div>
+  </div>
+
+  <!-- ALERT PROTOCOL -->
+  <div id="ssl-alert" class="chapter c2">
+    <p class="chapter-label">Part 2 — Web Security</p>
+    <h2>2.5 Alert Protocol</h2>
+
+    <p class="chapter-intro">The Alert Protocol conveys SSL alert messages — either warnings or fatal errors. Each message is two bytes.</p>
+
+    <h3>Alert Message Format</h3>
+    <p>Each alert has exactly two fields:</p>
+    <ul>
+      <li><strong>Level</strong> (1 byte): either <code>warning (1)</code> or <code>fatal (2)</code></li>
+      <li><strong>Description</strong> (1 byte): the specific alert type</li>
+    </ul>
+
+    <h3>Fatal vs Warning Alerts</h3>
+    <div class="grid2">
+      <div class="card">
+        <h5 style="color:var(--accent6)">Fatal Alerts</h5>
+        <p>Immediately terminate the SSL connection. The session is marked as invalid and cannot be resumed. Both parties must discard connection states.</p>
+        <p style="margin-top:0.5rem;font-size:0.82rem;color:var(--text3)">Examples: unexpected_message, bad_record_mac, decryption_failed, record_overflow, handshake_failure, bad_certificate, illegal_parameter</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent5)">Warning Alerts</h5>
+        <p>Less severe — the connection may continue. Used to notify the peer of a condition that doesn't necessarily require termination.</p>
+        <p style="margin-top:0.5rem;font-size:0.82rem;color:var(--text3)">Examples: close_notify, no_certificate, bad_certificate (sometimes), certificate_expired, no_renegotiation</p>
+      </div>
+    </div>
+
+    <div class="box tip">
+      <p class="box-title">💡 close_notify</p>
+      <p>The <strong>close_notify</strong> alert is how SSL properly closes a connection. Each side sends close_notify before closing TCP. This prevents truncation attacks (where an attacker closes the TCP connection early to cut off the message).</p>
+    </div>
+  </div>
+
+  <!-- HANDSHAKE -->
+  <div id="ssl-handshake" class="chapter c2">
+    <p class="chapter-label">Part 2 — Web Security</p>
+    <h2>2.6 SSL Handshake Protocol</h2>
+
+    <p class="chapter-intro">The Handshake Protocol is the most complex and important SSL sub-protocol. It establishes the cryptographic parameters for a session — both sides authenticate each other, negotiate algorithms, and derive session keys.</p>
+
+    <h3>The 4 Phases of the Handshake</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">Phase 1</div>
+        <div class="step-body">
+          <strong>Hello — Establish Capabilities</strong><br/>
+          Client sends <code>ClientHello</code>: SSL version, random number, session ID (if resuming), list of supported cipher suites, list of supported compression methods.<br/>
+          Server responds with <code>ServerHello</code>: chosen SSL version, server random, session ID, chosen cipher suite, chosen compression method.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">Phase 2</div>
+        <div class="step-body">
+          <strong>Server Authentication and Key Exchange</strong><br/>
+          Server sends its <code>Certificate</code> (X.509 certificate chain), optionally <code>ServerKeyExchange</code> (if certificate doesn't contain enough key info, e.g., for DHE), optionally <code>CertificateRequest</code> (if server wants to authenticate the client), and <code>ServerHelloDone</code> to signal end of Phase 2.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">Phase 3</div>
+        <div class="step-body">
+          <strong>Client Authentication and Key Exchange</strong><br/>
+          Client verifies server's certificate. Client sends <code>ClientKeyExchange</code>: contains the <strong>Pre-Master Secret</strong> (encrypted with server's public key — RSA — or a DH public value). If requested, client sends its <code>Certificate</code> and <code>CertificateVerify</code> (proves it has the private key).
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">Phase 4</div>
+        <div class="step-body">
+          <strong>Finish — Activate Keys</strong><br/>
+          Both parties derive the <strong>Master Secret</strong> from Pre-Master Secret + random values. Client sends <code>ChangeCipherSpec</code>, then <code>Finished</code> (hash of all handshake messages). Server sends <code>ChangeCipherSpec</code>, then its <code>Finished</code>. After this, application data flows encrypted.
+        </div>
+      </div>
+    </div>
+
+    <!-- Handshake Diagram -->
+    <div class="diagram">
+      <svg viewBox="0 0 680 480" width="100%">
+        <!-- Client column -->
+        <text x="100" y="25" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="13" fill="#4fa8d5">Client</text>
+        <line x1="100" y1="30" x2="100" y2="470" stroke="#4fa8d5" stroke-width="1" stroke-dasharray="3 3"/>
+        <!-- Server column -->
+        <text x="580" y="25" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="13" fill="#6dba7e">Server</text>
+        <line x1="580" y1="30" x2="580" y2="470" stroke="#6dba7e" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Phase labels -->
+        <rect x="20" y="38" width="640" height="16" rx="2" fill="rgba(79,168,213,0.08)"/>
+        <text x="340" y="50" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#4fa8d5">PHASE 1 — Hello</text>
+
+        <!-- ClientHello -->
+        <line x1="102" y1="68" x2="576" y2="68" stroke="#e8e3dc" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="62" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e8e3dc">ClientHello</text>
+        <text x="340" y="78" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#7a746c">(version, random, session_id, cipher_suites, compression)</text>
+
+        <!-- ServerHello -->
+        <line x1="578" y1="100" x2="104" y2="100" stroke="#e8e3dc" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="94" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e8e3dc">ServerHello</text>
+        <text x="340" y="110" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#7a746c">(chosen version, server_random, session_id, cipher, compression)</text>
+
+        <!-- Phase 2 label -->
+        <rect x="20" y="118" width="640" height="16" rx="2" fill="rgba(109,186,126,0.08)"/>
+        <text x="340" y="130" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#6dba7e">PHASE 2 — Server Authentication</text>
+
+        <!-- Certificate -->
+        <line x1="578" y1="152" x2="104" y2="152" stroke="#6dba7e" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="146" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6dba7e">Certificate (server's X.509 cert)</text>
+
+        <!-- ServerKeyExchange (optional) -->
+        <line x1="578" y1="178" x2="104" y2="178" stroke="#6dba7e" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#arr)"/>
+        <text x="340" y="172" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6dba7e">ServerKeyExchange (optional)</text>
+
+        <!-- ServerHelloDone -->
+        <line x1="578" y1="200" x2="104" y2="200" stroke="#6dba7e" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="194" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6dba7e">ServerHelloDone</text>
+
+        <!-- Phase 3 label -->
+        <rect x="20" y="208" width="640" height="16" rx="2" fill="rgba(232,200,74,0.08)"/>
+        <text x="340" y="220" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#e8c84a">PHASE 3 — Client Authentication &amp; Key Exchange</text>
+
+        <!-- ClientKeyExchange -->
+        <line x1="102" y1="242" x2="576" y2="242" stroke="#e8c84a" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="236" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e8c84a">ClientKeyExchange</text>
+        <text x="340" y="252" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#7a746c">(PreMaster Secret encrypted with server public key)</text>
+
+        <!-- Key derivation note -->
+        <rect x="150" y="262" width="380" height="24" rx="3" fill="#2e2b28" stroke="#3a3733"/>
+        <text x="340" y="278" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#b8b2a8">Both sides compute: MasterSecret = PRF(PreMasterSecret, randoms)</text>
+
+        <!-- Phase 4 label -->
+        <rect x="20" y="295" width="640" height="16" rx="2" fill="rgba(224,95,95,0.08)"/>
+        <text x="340" y="307" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#e05f5f">PHASE 4 — Finish</text>
+
+        <!-- ChangeCipherSpec client -->
+        <line x1="102" y1="328" x2="576" y2="328" stroke="#e05f5f" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="322" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e05f5f">ChangeCipherSpec</text>
+
+        <!-- Finished client -->
+        <line x1="102" y1="354" x2="576" y2="354" stroke="#e05f5f" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="348" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e05f5f">Finished (MAC of all handshake msgs)</text>
+
+        <!-- ChangeCipherSpec server -->
+        <line x1="578" y1="382" x2="104" y2="382" stroke="#e05f5f" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="376" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e05f5f">ChangeCipherSpec</text>
+
+        <!-- Finished server -->
+        <line x1="578" y1="408" x2="104" y2="408" stroke="#e05f5f" stroke-width="0.8" marker-end="url(#arr)"/>
+        <text x="340" y="402" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#e05f5f">Finished (MAC of all handshake msgs)</text>
+
+        <!-- Application data -->
+        <rect x="20" y="420" width="640" height="16" rx="2" fill="rgba(201,123,184,0.08)"/>
+        <text x="340" y="432" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#c97bb8">ENCRYPTED APPLICATION DATA FLOWS</text>
+
+        <line x1="102" y1="452" x2="576" y2="452" stroke="#c97bb8" stroke-width="1" marker-end="url(#arr)"/>
+        <line x1="578" y1="466" x2="104" y2="466" stroke="#c97bb8" stroke-width="1" marker-end="url(#arr)"/>
+        <text x="340" y="448" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#c97bb8">HTTP / Application data (encrypted)</text>
+      </svg>
+      <p class="diagram-caption">Fig 2.2 — Complete SSL Handshake Protocol message sequence</p>
+    </div>
+
+    <div class="box exam">
+      <p class="box-title">⚠️ Key Exam Points — Handshake Protocol</p>
+      <p>1. <strong>Pre-Master Secret</strong> → sent by client → both parties use it to compute <strong>Master Secret</strong><br/>
+      2. <strong>Master Secret</strong> (48 bytes) = PRF(pre_master_secret, "master secret", ClientHello.random + ServerHello.random)<br/>
+      3. <strong>Session keys</strong> (MAC key + encryption key + IV, for both directions) are derived from Master Secret<br/>
+      4. The <strong>Finished message</strong> contains a hash of ALL previous handshake messages — if any handshake message was tampered with, Finished verification will fail<br/>
+      5. <strong>Session resumption</strong> = client sends existing Session ID in ClientHello → if server accepts, skip Phases 2&3, just redo key exchange quickly</p>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ═══════════════════════════════════════════════
+       PART 3: EMAIL SECURITY
+  ═══════════════════════════════════════════════ -->
+
+  <div id="email-intro" class="chapter c3">
+    <p class="chapter-label">Part 3 — Email Security</p>
+    <h2>3.1 Introduction to Email Security</h2>
+
+    <p class="chapter-intro">
+      Traditional email (SMTP) is sent in plaintext — anyone with access to mail servers along the path can read your messages. Email security protocols add encryption, authentication, and integrity to email.
+    </p>
+
+    <h3>Email Security Threats</h3>
+    <ul>
+      <li><strong>Disclosure</strong> — email read by unintended parties</li>
+      <li><strong>Traffic analysis</strong> — who is communicating with whom</li>
+      <li><strong>Message stream modification</strong> — messages reordered, replayed, or deleted</li>
+      <li><strong>Masquerade</strong> — email sent by someone pretending to be you</li>
+      <li><strong>Content modification</strong> — email altered in transit</li>
+      <li><strong>Repudiation of origin</strong> — sender denies sending a message</li>
+    </ul>
+
+    <div class="box key">
+      <p class="box-title">Two Main Standards</p>
+      <p><strong>PGP (Pretty Good Privacy)</strong> — a freely available, widely used system, popular with individuals and open-source communities.<br/>
+      <strong>S/MIME</strong> — an industry standard backed by RSA Security, built into most commercial email clients (Outlook, etc.).<br/>
+      Both provide similar security features but are not directly interoperable.</p>
+    </div>
+  </div>
+
+  <!-- PGP -->
+  <div id="pgp" class="chapter c3">
+    <p class="chapter-label">Part 3 — Email Security</p>
+    <h2>3.2 Pretty Good Privacy (PGP)</h2>
+
+    <p class="chapter-intro">PGP was created by Phil Zimmermann in 1991. It uses a "web of trust" model (no central certificate authority) and combines symmetric + asymmetric encryption for efficiency.</p>
+
+    <h3>PGP Services</h3>
+    <div class="grid2">
+      <div class="card">
+        <h5 style="color:var(--accent3)">Authentication</h5>
+        <p>Sender creates a hash (SHA-1/MD5) of the message, signs it with their private RSA/DSS key. Receiver verifies with sender's public key. Provides non-repudiation.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent3)">Confidentiality</h5>
+        <p>Message encrypted with a random session key (CAST-128, IDEA, 3DES). Session key encrypted with recipient's public RSA key. Both sent together.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent3)">Compression</h5>
+        <p>PGP uses ZIP compression after signing but before encryption. This improves security (compressed data has less redundancy) and efficiency.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent3)">Radix-64 (Base64)</h5>
+        <p>Binary encrypted data is converted to ASCII using radix-64 encoding so it can pass through email systems that only handle text.</p>
+      </div>
+    </div>
+
+    <h3>PGP Message Processing — Sender's Side</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">1</div>
+        <div class="step-body">Create a <strong>hash</strong> of the plaintext message (using SHA-1 or MD5)</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">2</div>
+        <div class="step-body"><strong>Sign</strong> the hash with sender's private key (RSA or DSS) → this is the digital signature. Prepend signature to the message.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">3</div>
+        <div class="step-body"><strong>Compress</strong> the message+signature using ZIP</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">4</div>
+        <div class="step-body">Generate a random <strong>session key</strong> (one-time symmetric key)</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">5</div>
+        <div class="step-body"><strong>Encrypt</strong> the compressed data with the session key (CAST-128/IDEA/3DES)</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">6</div>
+        <div class="step-body"><strong>Encrypt</strong> the session key with recipient's public RSA key</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(109,186,126,0.15);color:var(--accent3)">7</div>
+        <div class="step-body">Convert everything to <strong>Radix-64</strong> ASCII format and send</div>
+      </div>
+    </div>
+
+    <h3>PGP Key Management — Web of Trust</h3>
+    <p>Unlike SSL which uses Certificate Authorities (CAs), PGP uses a decentralized <strong>Web of Trust</strong>:</p>
+    <ul>
+      <li>You sign other people's public keys to vouch for their identity</li>
+      <li>If you trust Alice, and Alice trusts Bob's key, you can trust Bob's key transitively</li>
+      <li>No central authority needed — trust is established through a network of attestations</li>
+      <li>Each user has a <strong>key ring</strong> of public keys they trust (with trust levels)</li>
+    </ul>
+
+    <div class="box tip">
+      <p class="box-title">💡 PGP Key Identifiers</p>
+      <p>PGP uses a <strong>Key ID</strong> (low-order 64 bits of the public key modulus) to identify keys. When Alice sends an encrypted message to Bob, she includes the Key ID of the public key she used, so Bob knows which private key to use for decryption.</p>
+    </div>
+  </div>
+
+  <!-- MIME -->
+  <div id="mime" class="chapter c3">
+    <p class="chapter-label">Part 3 — Email Security</p>
+    <h2>3.3 MIME — Multipurpose Internet Mail Extensions</h2>
+
+    <p class="chapter-intro">Basic email (RFC 822) only supported ASCII text. MIME extended email to support attachments, different character sets, and binary content.</p>
+
+    <h3>Problems MIME Solves</h3>
+    <ul>
+      <li>RFC 822 email bodies can only contain ASCII text</li>
+      <li>No support for other languages (Japanese, Arabic, etc.)</li>
+      <li>No way to send binary files (images, documents, executables)</li>
+      <li>No multi-part messages (e.g., text + image together)</li>
+    </ul>
+
+    <h3>MIME Header Fields</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Header</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td>MIME-Version</td><td>Indicates MIME conformance</td><td>MIME-Version: 1.0</td></tr>
+        <tr><td>Content-Type</td><td>Type and format of the body</td><td>Content-Type: text/html; charset=UTF-8</td></tr>
+        <tr><td>Content-Transfer-Encoding</td><td>How the body is encoded for transport</td><td>Content-Transfer-Encoding: base64</td></tr>
+        <tr><td>Content-ID</td><td>Unique identifier for the body</td><td>Content-ID: &lt;id@host&gt;</td></tr>
+        <tr><td>Content-Description</td><td>Human-readable description</td><td>Content-Description: Meeting photo</td></tr>
+      </table>
+    </div>
+
+    <h3>MIME Content Types</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Type</th><th>Subtypes</th><th>Description</th></tr>
+        <tr><td>text</td><td>plain, html, xml</td><td>Textual content in various formats</td></tr>
+        <tr><td>multipart</td><td>mixed, alternative, digest, parallel</td><td>Multiple body parts in one message</td></tr>
+        <tr><td>message</td><td>rfc822, partial, external-body</td><td>An encapsulated email message</td></tr>
+        <tr><td>image</td><td>jpeg, gif, png</td><td>Image data</td></tr>
+        <tr><td>audio</td><td>basic, mpeg</td><td>Audio data</td></tr>
+        <tr><td>video</td><td>mpeg, mp4</td><td>Video data</td></tr>
+        <tr><td>application</td><td>octet-stream, pdf, zip</td><td>Binary or application-specific data</td></tr>
+      </table>
+    </div>
+
+    <div class="box tip">
+      <p class="box-title">💡 multipart/alternative</p>
+      <p>Used to send the same content in multiple formats (e.g., plain text + HTML). The receiver picks the best format it can display. This is how modern HTML emails work — they include a plain text fallback.</p>
+    </div>
+  </div>
+
+  <!-- S/MIME -->
+  <div id="smime" class="chapter c3">
+    <p class="chapter-label">Part 3 — Email Security</p>
+    <h2>3.4 S/MIME — Secure/Multipurpose Internet Mail Extensions</h2>
+
+    <p class="chapter-intro">S/MIME adds security (encryption, digital signatures) to MIME messages. It uses the same MIME structure but wraps content with cryptographic protection. It is supported by virtually all enterprise email clients.</p>
+
+    <h3>S/MIME Functions</h3>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Function</th><th>Description</th><th>MIME Type Used</th></tr>
+        <tr><td><strong>Enveloped Data</strong></td><td>Encrypted content: message encrypted with session key, session key encrypted with recipient's public key</td><td>application/pkcs7-mime; smime-type=enveloped-data</td></tr>
+        <tr><td><strong>Signed Data</strong></td><td>Content + digital signature (both encoded in base64). Receivers without S/MIME can still read the content.</td><td>application/pkcs7-mime; smime-type=signed-data</td></tr>
+        <tr><td><strong>Clear Signing</strong></td><td>Content in plaintext, signature attached separately. Non-S/MIME readers see content normally.</td><td>multipart/signed</td></tr>
+        <tr><td><strong>Registration Request</strong></td><td>Request a certificate from a CA</td><td>application/pkcs10</td></tr>
+        <tr><td><strong>Certificates Only</strong></td><td>Transmit certificates (e.g., in response to registration)</td><td>application/pkcs7-mime; smime-type=certs-only</td></tr>
+      </table>
+    </div>
+
+    <h3>S/MIME Certificate System</h3>
+    <p>Unlike PGP's web of trust, S/MIME uses <strong>X.509 certificates</strong> issued by trusted Certificate Authorities (CAs). This is the same PKI system used by SSL/TLS.</p>
+
+    <h3>S/MIME Algorithms</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Function</th><th>Required Algorithms</th><th>Optional Algorithms</th></tr>
+        <tr><td>Digest (Hash)</td><td>SHA-1</td><td>MD5</td></tr>
+        <tr><td>Digital Signature</td><td>DSS (DSA with SHA-1)</td><td>RSA with MD5, RSA with SHA-1</td></tr>
+        <tr><td>Session Key Encryption</td><td>El-Gamal (Diffie-Hellman variant)</td><td>RSA</td></tr>
+        <tr><td>Message Encryption</td><td>3DES</td><td>RC2/40</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div id="email-compare" class="chapter c3">
+    <p class="chapter-label">Part 3 — Email Security</p>
+    <h2>3.5 PGP vs S/MIME Comparison</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Feature</th><th>PGP</th><th>S/MIME</th></tr>
+        <tr><td>Trust model</td><td>Web of Trust (decentralized)</td><td>Hierarchical PKI / CA (centralized)</td></tr>
+        <tr><td>Certificates</td><td>PGP key certificates (self-signed or peer-signed)</td><td>X.509 v3 certificates from CA</td></tr>
+        <tr><td>Standard body</td><td>OpenPGP (RFC 4880)</td><td>IETF / RSA Security</td></tr>
+        <tr><td>Usage</td><td>Individuals, open source, technical users</td><td>Enterprise, corporate email (Outlook, etc.)</td></tr>
+        <tr><td>Email client support</td><td>Requires plugins (Thunderbird+Enigmail, etc.)</td><td>Built into most email clients</td></tr>
+        <tr><td>Key exchange</td><td>Public keyservers, direct exchange</td><td>Certificates from trusted CA</td></tr>
+        <tr><td>Encryption algorithm</td><td>CAST-128, IDEA, 3DES, AES</td><td>3DES, AES, RC2</td></tr>
+        <tr><td>Hash algorithm</td><td>MD5, SHA-1, SHA-2</td><td>SHA-1 (required), MD5 (optional)</td></tr>
+        <tr><td>Digital signature</td><td>RSA or DSS</td><td>DSS (required), RSA (optional)</td></tr>
+        <tr><td>Compression</td><td>ZIP (before encryption)</td><td>Not specified</td></tr>
+        <tr><td>Radix-64 encoding</td><td>Yes (for email transport)</td><td>Base64 (MIME)</td></tr>
+        <tr><td>Interoperability</td><td>Good between PGP implementations</td><td>Good between S/MIME implementations</td></tr>
+        <tr><td>PGP ↔ S/MIME</td><td colspan="2" style="text-align:center">Not directly compatible</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ═══════════════════════════════════════════════
+       PART 4: SET
+  ═══════════════════════════════════════════════ -->
+
+  <div id="set" class="chapter c4">
+    <p class="chapter-label">Part 4 — Secure Electronic Transaction</p>
+    <h2>4.1 Secure Electronic Transaction (SET)</h2>
+
+    <p class="chapter-intro">
+      SET is a protocol standard developed by MasterCard and Visa (1996) specifically for securing credit card transactions over the internet. It protects cardholder information from merchants while allowing banks to verify purchases.
+    </p>
+
+    <div class="box def">
+      <p class="box-title">📖 The Key Insight of SET</p>
+      <p>SET uses a clever technique called <strong>dual signature</strong> so that:
+      <br/>• The <strong>merchant</strong> sees what you ordered but NOT your credit card number
+      <br/>• The <strong>bank</strong> sees your credit card number but NOT what you ordered
+      <br/>• Yet the bank can verify the transaction is legitimate and the amounts match
+      <br/><br/>This separation of information is SET's major contribution.</p>
+    </div>
+
+    <h3>Business Requirements SET Addresses</h3>
+    <ul>
+      <li>Confidentiality of payment and ordering information</li>
+      <li>Integrity of all transmitted data</li>
+      <li>Cardholder authentication (is this really the cardholder?)</li>
+      <li>Merchant authentication (is this a legitimate merchant?)</li>
+      <li>Best-of-breed security techniques throughout</li>
+      <li>A protocol that neither depends on nor prevents transport security</li>
+    </ul>
+
+    <div id="set-parties"></div>
+    <h3>Participants in SET</h3>
+
+    <div class="grid2">
+      <div class="card">
+        <h5 style="color:var(--accent4)">Cardholder</h5>
+        <p>The consumer using a payment card. Has a SET digital wallet. Obtains a cardholder certificate from the bank.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent4)">Merchant</h5>
+        <p>Sells goods/services. Has a relationship with the acquirer bank. Holds a merchant certificate. Does NOT see card numbers.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent4)">Issuer (Cardholder's Bank)</h5>
+        <p>Financial institution that issued the payment card. Approves or denies transactions. Issues cardholder certificates.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent4)">Acquirer (Merchant's Bank)</h5>
+        <p>Financial institution with which the merchant has an account. Processes payment authorization requests to the issuer.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent4)">Payment Gateway</h5>
+        <p>Operated by the acquirer (or a third party). Bridges SET protocol and traditional banking networks. Decrypts cardholder payment information.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--accent4)">Certification Authority (CA)</h5>
+        <p>Issues X.509 v3 certificates to all parties. Hierarchy: ROOT CA → Brand CA → Geo CA → Cardholder/Merchant/Payment Gateway CA.</p>
+      </div>
+    </div>
+
+    <h3>SET Cryptographic Techniques</h3>
+    <ul>
+      <li><strong>DES</strong> — symmetric encryption of messages</li>
+      <li><strong>RSA</strong> — public-key encryption and digital signatures</li>
+      <li><strong>SHA-1</strong> — message digests</li>
+      <li><strong>X.509 v3</strong> — digital certificates for all parties</li>
+      <li><strong>Dual Signature</strong> — SET's unique technique (explained below)</li>
+    </ul>
+
+    <h3>Dual Signature — The Key Innovation</h3>
+
+    <div class="box def">
+      <p class="box-title">📖 Dual Signature</p>
+      <p>A dual signature links two pieces of information (the Order Information and Payment Information) together so they can be verified without revealing one piece to the wrong party.</p>
+    </div>
+
+    <h4>How Dual Signature Works</h4>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">1</div>
+        <div class="step-body">Cardholder creates two messages: <strong>Order Information (OI)</strong> (what was ordered, price) and <strong>Payment Information (PI)</strong> (card number, amount)</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">2</div>
+        <div class="step-body">Compute: <code>POMD = Hash(Hash(PI) || Hash(OI))</code> — the Payment Order Message Digest links both messages</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">3</div>
+        <div class="step-body">Cardholder <strong>signs POMD</strong> with their private key → this is the <strong>Dual Signature (DS)</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">4</div>
+        <div class="step-body"><strong>Merchant receives</strong>: OI + DS + Hash(PI). Can verify DS using Hash(PI) and Hash(OI) but never sees PI directly.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">5</div>
+        <div class="step-body"><strong>Bank/Gateway receives</strong>: PI + DS + Hash(OI). Can verify DS using Hash(OI) and Hash(PI) but never sees OI directly.</div>
+      </div>
+    </div>
+
+    <!-- Dual Signature Diagram -->
+    <div class="diagram">
+      <svg viewBox="0 0 680 300" width="100%">
+        <!-- PI Box -->
+        <rect x="20" y="20" width="140" height="50" rx="4" fill="#252320" stroke="#c97bb8"/>
+        <text x="90" y="40" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="11" fill="#c97bb8">Payment Info (PI)</text>
+        <text x="90" y="58" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Card#, amount</text>
+
+        <!-- OI Box -->
+        <rect x="200" y="20" width="140" height="50" rx="4" fill="#252320" stroke="#c97bb8"/>
+        <text x="270" y="40" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="11" fill="#c97bb8">Order Info (OI)</text>
+        <text x="270" y="58" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">Items, price</text>
+
+        <!-- Hash PI -->
+        <line x1="90" y1="70" x2="90" y2="100" stroke="#3a3733" stroke-width="1" marker-end="url(#arr)"/>
+        <rect x="50" y="100" width="80" height="30" rx="3" fill="#2e2b28" stroke="#3a3733"/>
+        <text x="90" y="119" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">Hash(PI)</text>
+
+        <!-- Hash OI -->
+        <line x1="270" y1="70" x2="270" y2="100" stroke="#3a3733" stroke-width="1" marker-end="url(#arr)"/>
+        <rect x="230" y="100" width="80" height="30" rx="3" fill="#2e2b28" stroke="#3a3733"/>
+        <text x="270" y="119" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">Hash(OI)</text>
+
+        <!-- Concatenate -->
+        <line x1="130" y1="115" x2="180" y2="150" stroke="#3a3733" stroke-width="0.8"/>
+        <line x1="232" y1="115" x2="182" y2="150" stroke="#3a3733" stroke-width="0.8"/>
+
+        <!-- POMD -->
+        <rect x="140" y="150" width="80" height="30" rx="3" fill="#2e2b28" stroke="#e07b39"/>
+        <text x="180" y="169" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#e07b39">POMD</text>
+
+        <!-- Sign with private key -->
+        <line x1="180" y1="180" x2="180" y2="208" stroke="#3a3733" stroke-width="1" marker-end="url(#arr)"/>
+        <text x="220" y="200" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">sign w/ private key</text>
+        <rect x="140" y="208" width="80" height="30" rx="3" fill="#2e2b28" stroke="#e07b39" stroke-width="1.5"/>
+        <text x="180" y="227" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="11" fill="#e07b39">Dual Sig</text>
+
+        <!-- Who sees what -->
+        <rect x="380" y="50" width="280" height="110" rx="4" fill="#1a1917" stroke="#6dba7e"/>
+        <text x="520" y="74" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="12" fill="#6dba7e">Merchant receives:</text>
+        <text x="400" y="96" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">• OI (can read order details)</text>
+        <text x="400" y="112" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">• Dual Signature</text>
+        <text x="400" y="128" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">• Hash(PI) — but NOT actual PI</text>
+        <text x="400" y="148" font-family="'JetBrains Mono',monospace" font-size="9" fill="#7a746c">→ cannot see card number</text>
+
+        <rect x="380" y="175" width="280" height="110" rx="4" fill="#1a1917" stroke="#4fa8d5"/>
+        <text x="520" y="199" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="12" fill="#4fa8d5">Bank/Gateway receives:</text>
+        <text x="400" y="221" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">• PI (can see card number)</text>
+        <text x="400" y="237" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">• Dual Signature</text>
+        <text x="400" y="253" font-family="'JetBrains Mono',monospace" font-size="9" fill="#b8b2a8">• Hash(OI) — but NOT actual OI</text>
+        <text x="400" y="273" font-family="'JetBrains Mono',monospace" font-size="9" fill="#7a746c">→ cannot see order details</text>
+
+        <text x="180" y="265" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#c97bb8">POMD = Hash(Hash(PI) || Hash(OI))</text>
+        <text x="180" y="280" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#7a746c">DS = Encrypt(POMD, cardholder_private_key)</text>
+      </svg>
+      <p class="diagram-caption">Fig 4.1 — SET Dual Signature mechanism: merchant and bank see different parts</p>
+    </div>
+
+    <div id="set-flow"></div>
+    <h3>SET Transaction Flow</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">1</div>
+        <div class="step-body"><strong>Customer browsing</strong> — Cardholder browses merchant website, adds items to cart, initiates checkout</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">2</div>
+        <div class="step-body"><strong>Initiate Request</strong> — Cardholder's software sends Initiate Request to merchant; merchant responds with a signed message containing session ID and merchant's certificate</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">3</div>
+        <div class="step-body"><strong>Purchase Request</strong> — Cardholder sends Order Information (to merchant) and Payment Information (encrypted for bank, using Dual Signature). This goes to the merchant.</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">4</div>
+        <div class="step-body"><strong>Authorization Request</strong> — Merchant forwards encrypted Payment Information (which it cannot read) to Payment Gateway, requesting authorization</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">5</div>
+        <div class="step-body"><strong>Authorization Response</strong> — Payment Gateway contacts issuer bank, verifies card, sends back authorization (approve/decline) to merchant</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">6</div>
+        <div class="step-body"><strong>Purchase Response</strong> — Merchant sends signed confirmation to cardholder (approved/declined)</div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:rgba(201,123,184,0.15);color:var(--accent4)">7</div>
+        <div class="step-body"><strong>Capture</strong> — After goods/services delivered, merchant requests actual payment capture from gateway, which transfers funds</div>
+      </div>
+    </div>
+
+    <div class="box exam">
+      <p class="box-title">⚠️ Key SET Exam Points</p>
+      <p>1. SET was developed by <strong>Visa + MasterCard</strong> in 1996.<br/>
+      2. SET uses <strong>Dual Signature</strong> to separate merchant's view from bank's view.<br/>
+      3. The <strong>merchant never sees the credit card number</strong>.<br/>
+      4. The <strong>bank never sees what was ordered</strong>.<br/>
+      5. All parties hold <strong>X.509 v3 certificates</strong>.<br/>
+      6. SET is NOT the same as HTTPS — SET is a full protocol for payment transactions with specific roles and messages.<br/>
+      7. SET was largely supplanted by simpler SSL/HTTPS-based payment processing in practice.</p>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- QUICK SUMMARY REVISION TABLE -->
+  <div class="chapter" style="padding-top:1rem">
+    <h2 style="font-family:var(--display);font-size:1.9rem;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:0.75rem;margin-bottom:1.5rem">Quick Revision Summary</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Topic</th><th>Key Protocols</th><th>What It Provides</th><th>Layer</th></tr>
+        <tr><td>IPSec</td><td>AH (protocol 51), ESP (protocol 50), ISAKMP/IKE</td><td>Auth, Integrity, Confidentiality (ESP), Anti-replay</td><td>Network (L3)</td></tr>
+        <tr><td>IPSec Modes</td><td>Transport Mode, Tunnel Mode</td><td>Transport = protect payload only; Tunnel = whole packet in new packet (VPN)</td><td>Network (L3)</td></tr>
+        <tr><td>VPN</td><td>IPSec Tunnel Mode</td><td>Private encrypted tunnel over public internet</td><td>Network (L3)</td></tr>
+        <tr><td>SSL/TLS</td><td>Record, Handshake, Alert, CCS</td><td>Confidentiality, Integrity, Server Authentication</td><td>Between L4 and L7</td></tr>
+        <tr><td>SSL Handshake</td><td>4 phases: Hello → ServerAuth → ClientAuth → Finish</td><td>Negotiate cipher, exchange keys, authenticate</td><td>—</td></tr>
+        <tr><td>PGP</td><td>RSA/DSS + CAST-128/IDEA/3DES + SHA/MD5</td><td>Email encryption + digital signature</td><td>Application (L7)</td></tr>
+        <tr><td>S/MIME</td><td>X.509 cert + 3DES + DSS + SHA-1</td><td>Email encryption + signing (enterprise standard)</td><td>Application (L7)</td></tr>
+        <tr><td>SET</td><td>RSA + DES + SHA-1 + X.509 + Dual Signature</td><td>Secure credit card transactions</td><td>Application (L7)</td></tr>
+      </table>
+    </div>
+
+    <div class="box exam">
+      <p class="box-title">⚠️ Most Commonly Tested Distinctions</p>
+      <p>
+      <strong>AH vs ESP</strong>: AH = no encryption, no NAT; ESP = encryption, NAT-compatible<br/>
+      <strong>Transport vs Tunnel</strong>: Transport = host-to-host, no outer header; Tunnel = gateway-to-gateway, new outer header<br/>
+      <strong>SSL Session vs Connection</strong>: Session persists (master secret); Connection is per-TCP (derived keys)<br/>
+      <strong>PGP vs S/MIME</strong>: PGP = web of trust, individuals; S/MIME = X.509 CA, enterprise<br/>
+      <strong>SET Dual Signature</strong>: merchant sees order NOT card; bank sees card NOT order<br/>
+      <strong>MIME vs S/MIME</strong>: MIME = format extension for email content; S/MIME = security extension for MIME
+      </p>
+    </div>
+  </div>
+
+  <div style="height:4rem;color:var(--text3);text-align:center;font-family:var(--mono);font-size:0.7rem;padding-top:2rem;border-top:1px solid var(--border)">
+    Unit IV Complete Study Guide · Good luck on your exam!
+  </div>
+
+</main>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const pct = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+
+  // Active sidebar highlighting
+  const sections = document.querySelectorAll('[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
